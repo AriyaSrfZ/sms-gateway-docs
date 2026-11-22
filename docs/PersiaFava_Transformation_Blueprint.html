@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد جامع معماری و نقشه راه تحول تلکام و پلتفرم تعامل فرستا (PersiaFava Omnichannel Evolution SPA)</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome 6.5.1 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            },
+            dark: {
+              950: '#07090e',
+              900: '#0b0f19',
+              850: '#101626',
+              800: '#172033',
+              700: '#1e293b',
+              600: '#334155',
+            }
+          },
+          fontFamily: {
+            vazir: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+      font-weight: 800;
+      font-display: swap;
+    }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: #0b0f19;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Custom Glassmorphism */
+    .glass {
+      background: rgba(16, 22, 38, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: rgba(23, 32, 51, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+      box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #25334d;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b82f6;
+    }
+
+    /* Pulse Glow */
+    .glow-blue {
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.45);
+      border-color: rgba(59, 130, 246, 0.8) !important;
+    }
+    .glow-emerald {
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.45);
+      border-color: rgba(16, 185, 129, 0.8) !important;
+    }
+    .glow-amber {
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.45);
+      border-color: rgba(245, 158, 11, 0.8) !important;
+    }
+
+    /* Print View Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      header, aside, .no-print, button {
+        display: none !important;
+      }
+      main {
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      .glass, .glass-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+      }
+      .text-white { color: #0f172a !important; }
+      .text-slate-300, .text-slate-400 { color: #475569 !important; }
+      section { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- ========================================================================= -->
+  <!-- TOP EXECUTIVE NAVBAR -->
+  <!-- ========================================================================= -->
+  <header class="glass sticky top-0 z-50 border-b border-slate-800/80 px-6 py-3.5 flex flex-wrap justify-between items-center gap-4 shadow-xl">
+    <!-- Brand / Title -->
+    <div class="flex items-center gap-4">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 flex items-center justify-center text-white text-xl shadow-lg shadow-blue-500/25 ring-2 ring-blue-400/20">
+        <i class="fa-solid fa-layer-group"></i>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-extrabold text-base md:text-lg text-white tracking-tight">سند جامع تحول مهندسی فرستا (PersiaFava Omnichannel Blueprint)</h1>
+          <span class="hidden sm:inline-flex px-2 py-0.5 text-[10px] font-bold rounded bg-blue-500/15 text-blue-400 border border-blue-500/30 uppercase">Enterprise SPA</span>
+        </div>
+        <p class="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
+          <span><i class="fa-solid fa-user-tie text-blue-400 ml-1"></i> معمار سیستم: <strong>آریا صراف‌زاده</strong></span>
+          <span class="text-slate-600">•</span>
+          <span><i class="fa-solid fa-building text-purple-400 ml-1"></i> شرکت پرشیا فاوا گسترش</span>
+          <span class="text-slate-600">•</span>
+          <span><i class="fa-solid fa-calendar-check text-emerald-400 ml-1"></i> آذر ۱۴۰۵ (Nov 2026)</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Quick Badges & Action Controls -->
+    <div class="flex items-center gap-2.5 flex-wrap">
+      <!-- Status Badge -->
+      <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-semibold">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>آماده انتقال و خروج (Handover Ready)</span>
+      </div>
+
+      <!-- Action: Presentation Mode Toggle -->
+      <button onclick="togglePresentationMode()" id="pres-btn" title="حالت پرزنتیشن تمام‌صفحه" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-medium transition flex items-center gap-1.5">
+        <i class="fa-solid fa-expand text-blue-400"></i>
+        <span class="hidden md:inline">حالت ارائه</span>
+      </button>
+
+      <!-- Action: Export/Print -->
+      <button onclick="window.print()" title="چاپ یا خروجی PDF" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-medium transition flex items-center gap-1.5">
+        <i class="fa-solid fa-file-pdf text-rose-400"></i>
+        <span class="hidden md:inline">خروجی PDF</span>
+      </button>
+
+      <!-- Action: Trigger Live Simulator -->
+      <button onclick="simulateLiveRouting()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold transition shadow-lg shadow-blue-600/30 flex items-center gap-1.5">
+        <i class="fa-solid fa-play"></i>
+        <span>تست زنده فال‌بک</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN APP CONTAINER (SIDEBAR + MAIN CANVAS) -->
+  <!-- ========================================================================= -->
+  <div class="flex-1 flex overflow-hidden">
+    
+    <!-- Sidebar Navigation -->
+    <aside id="main-sidebar" class="w-72 glass border-l border-slate-800/80 p-4 flex flex-col justify-between flex-shrink-0 overflow-y-auto transition-all duration-300">
+      <div class="space-y-4">
+        <!-- Search bar -->
+        <div class="relative">
+          <input type="text" id="global-search" oninput="handleGlobalSearch(this.value)" placeholder="جستجو در سرفصل‌ها و رقبا..." class="w-full bg-slate-900/90 text-xs text-slate-200 placeholder-slate-500 rounded-xl px-3 py-2.5 pr-8 border border-slate-700/80 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+          <i class="fa-solid fa-magnifying-glass absolute right-2.5 top-3 text-slate-500 text-xs"></i>
+        </div>
+
+        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2">فهرست ماژول‌های تحول:</div>
+        
+        <nav class="space-y-1.5">
+          <!-- Tab 1 -->
+          <button onclick="switchTab('landscape')" id="tab-btn-landscape" class="tab-btn w-full text-right px-3.5 py-3 rounded-xl text-xs font-semibold transition flex items-center justify-between bg-blue-600/20 text-blue-400 border border-blue-500/30">
+            <span class="flex items-center gap-2.5">
+              <i class="fa-solid fa-network-wired text-sm w-4 text-center"></i>
+              <span>۱. نقشه اکوسیستم و ماتریس ۸ رقیب</span>
+            </span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300">۸ شرکت</span>
+          </button>
+
+          <!-- Tab 2 -->
+          <button onclick="switchTab('architecture')" id="tab-btn-architecture" class="tab-btn w-full text-right px-3.5 py-3 rounded-xl text-xs font-semibold transition flex items-center justify-between text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+            <span class="flex items-center gap-2.5">
+              <i class="fa-solid fa-diagram-project text-sm w-4 text-center text-emerald-400"></i>
+              <span>۲. معماری هدف و دیاگرام زنده</span>
+            </span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400">۳ دیاگرام</span>
+          </button>
+
+          <!-- Tab 3 -->
+          <button onclick="switchTab('roadmap')" id="tab-btn-roadmap" class="tab-btn w-full text-right px-3.5 py-3 rounded-xl text-xs font-semibold transition flex items-center justify-between text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+            <span class="flex items-center gap-2.5">
+              <i class="fa-solid fa-timeline text-sm w-4 text-center text-amber-400"></i>
+              <span>۳. وایت‌برد تعاملی و گانت اجرایی</span>
+            </span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400">۵ فاز</span>
+          </button>
+
+          <!-- Tab 4 -->
+          <button onclick="switchTab('squads')" id="tab-btn-squads" class="tab-btn w-full text-right px-3.5 py-3 rounded-xl text-xs font-semibold transition flex items-center justify-between text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+            <span class="flex items-center gap-2.5">
+              <i class="fa-solid fa-users-gear text-sm w-4 text-center text-indigo-400"></i>
+              <span>۴. ساختار اسکوادها و چارت فنی</span>
+            </span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-400">۴ تیم</span>
+          </button>
+
+          <!-- Tab 5 -->
+          <button onclick="switchTab('kpi')" id="tab-btn-kpi" class="tab-btn w-full text-right px-3.5 py-3 rounded-xl text-xs font-semibold transition flex items-center justify-between text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+            <span class="flex items-center gap-2.5">
+              <i class="fa-solid fa-chart-pie text-sm w-4 text-center text-cyan-400"></i>
+              <span>۵. شاخص‌های KPI و ماشین‌حساب ROI</span>
+            </span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400">سود ۷۰٪+</span>
+          </button>
+
+          <!-- Tab 6 -->
+          <button onclick="switchTab('handover')" id="tab-btn-handover" class="tab-btn w-full text-right px-3.5 py-3 rounded-xl text-xs font-semibold transition flex items-center justify-between text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+            <span class="flex items-center gap-2.5">
+              <i class="fa-solid fa-clipboard-check text-sm w-4 text-center text-rose-400"></i>
+              <span>۶. چک‌لیست تحویل و انتقال مالکیت</span>
+            </span>
+            <span id="handover-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-400">۰/۱۶</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Ariya Profile Handover Widget -->
+      <div class="mt-6 pt-4 border-t border-slate-800/80">
+        <div class="glass-card p-3 rounded-xl flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm">
+            AS
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-bold text-white truncate">آریا صراف‌زاده</div>
+            <div class="text-[10px] text-slate-400 truncate">Senior Architect & Lead</div>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-emerald-500/20" title="آنلاین و آماده تحویل"></span>
+        </div>
+        <div class="mt-2 text-[10px] text-slate-500 text-center">
+          وضعیت تحویل پروژه: <span id="handover-percentage" class="text-emerald-400 font-bold">۸۸٪</span> تکمیل
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Canvas -->
+    <main id="main-content" class="flex-1 overflow-y-auto p-4 md:p-8 space-y-8 bg-gradient-to-b from-dark-900 via-dark-850 to-dark-950">
+
+      <!-- ===================================================================== -->
+      <!-- TOP EXECUTIVE KPI SUMMARY CARDS -->
+      <!-- ===================================================================== -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Card 1 -->
+        <div class="glass-card p-4 rounded-2xl relative overflow-hidden group">
+          <div class="absolute -top-6 -left-6 w-20 h-20 bg-blue-500/10 rounded-full blur-xl group-hover:bg-blue-500/20 transition"></div>
+          <div class="flex justify-between items-start mb-2">
+            <span class="text-[11px] font-bold text-slate-400">کاهش هزینه ارسال OTP</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">-۶۸٪</span>
+          </div>
+          <div class="text-2xl font-extrabold text-white mb-1">۴۸ <span class="text-xs font-normal text-slate-400">تومان</span></div>
+          <div class="text-[11px] text-slate-400 flex items-center gap-1">
+            <span class="line-through text-slate-500">۱۶۵ تومان</span>
+            <i class="fa-solid fa-arrow-left text-emerald-400 text-[10px]"></i>
+            <span class="text-emerald-400 font-medium">سوییچ به بات بله/روبیکا</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card p-4 rounded-2xl relative overflow-hidden group">
+          <div class="absolute -top-6 -left-6 w-20 h-20 bg-emerald-500/10 rounded-full blur-xl group-hover:bg-emerald-500/20 transition"></div>
+          <div class="flex justify-between items-start mb-2">
+            <span class="text-[11px] font-bold text-slate-400">نرخ تحویل تضمینی (SLA)</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">۱۰۰٪</span>
+          </div>
+          <div class="text-2xl font-extrabold text-white mb-1">۹۹.۸٪</div>
+          <div class="text-[11px] text-slate-400 flex items-center gap-1">
+            <i class="fa-solid fa-phone-volume text-amber-400 text-[10px]"></i>
+            <span class="text-slate-300">فال‌بک تماس صوتی در صورت بلک‌لیست</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card p-4 rounded-2xl relative overflow-hidden group">
+          <div class="absolute -top-6 -left-6 w-20 h-20 bg-purple-500/10 rounded-full blur-xl group-hover:bg-purple-500/20 transition"></div>
+          <div class="flex justify-between items-start mb-2">
+            <span class="text-[11px] font-bold text-slate-400">سود ناخالص هر پیامک</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-400 font-bold">+۲۴۰٪</span>
+          </div>
+          <div class="text-2xl font-extrabold text-white mb-1">۵۵ <span class="text-xs font-normal text-slate-400">تومان/پیام</span></div>
+          <div class="text-[11px] text-slate-400 flex items-center gap-1">
+            <span class="text-purple-300">از ۵ تومان به ۵۵ تومان در کانال بله</span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="glass-card p-4 rounded-2xl relative overflow-hidden group">
+          <div class="absolute -top-6 -left-6 w-20 h-20 bg-cyan-500/10 rounded-full blur-xl group-hover:bg-cyan-500/20 transition"></div>
+          <div class="flex justify-between items-start mb-2">
+            <span class="text-[11px] font-bold text-slate-400">زمان ادغام دولوپرها (TTI)</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-400 font-bold">انفجاری</span>
+          </div>
+          <div class="text-2xl font-extrabold text-white mb-1">زیر ۵ <span class="text-xs font-normal text-slate-400">دقیقه</span></div>
+          <div class="text-[11px] text-slate-400 flex items-center gap-1">
+            <span class="text-cyan-300">با خطوط اشتراکی و ویجت وب‌سایت</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 1: MARKET LANDSCAPE & COMPETITOR MATRIX -->
+      <!-- ===================================================================== -->
+      <section id="sec-landscape" class="space-y-6">
+        
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center text-sm">
+                <i class="fa-solid fa-network-wired"></i>
+              </span>
+              <span>نقشه اکوسیستم تلکام و ماتریس مقایسه ۸ رقیب بازار ایران</span>
+            </h2>
+            <p class="text-xs md:text-sm text-slate-400 mt-1 leading-relaxed">
+              تحلیل کالبدشکافی لایه‌های ارزش مخابرات؛ چرا فروش پیامک سنتی محکوم به مرگ است و چگونه پلتفرم‌های تعامل (MarTech & CDP) ثروت‌آفرینی می‌کنند.
+            </p>
+          </div>
+          
+          <!-- Category Quick Filter -->
+          <div class="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-slate-800">
+            <button onclick="filterCompetitors('all')" class="comp-filter-btn px-2.5 py-1 text-xs rounded-lg font-semibold bg-blue-600 text-white transition">همه</button>
+            <button onclick="filterCompetitors('martech')" class="comp-filter-btn px-2.5 py-1 text-xs rounded-lg font-semibold text-slate-400 hover:text-white transition">غول‌های مدرن (MarTech)</button>
+            <button onclick="filterCompetitors('telecom')" class="comp-filter-btn px-2.5 py-1 text-xs rounded-lg font-semibold text-slate-400 hover:text-white transition">زیرساخت مخابرات (CP)</button>
+            <button onclick="filterCompetitors('developer')" class="comp-filter-btn px-2.5 py-1 text-xs rounded-lg font-semibold text-slate-400 hover:text-white transition">توسعه‌دهندگان و ری‌سلر</button>
+          </div>
+        </div>
+
+        <!-- The 3 Market Layers Breakdown -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Layer 1 -->
+          <div class="glass-card p-5 rounded-2xl border-t-2 border-slate-600 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider bg-slate-800 px-2 py-0.5 rounded">لایه ۱: تأمین‌کنندگان پایه (CP)</span>
+              <span class="text-xs text-slate-400">حاشیه سود: ۲-۵٪</span>
+            </div>
+            <h3 class="text-base font-bold text-white">مگفا (۳۰۰۰)، آتیه (۲۰۰۰)، پیشگام</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              مالکین سوئیچ‌های مستقیم مخابراتی و خطوط اپراتوری همراه اول و ایرانسل. ترافیک عظیم بانکی و دولتی، اما پنل‌های کاربری بسیار قدیمی، عدم پشتیبانی از اتوماسیون داده و ناتوان در جذب فروشگاه‌های آنلاین.
+            </p>
+            <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80 text-[11px] text-slate-300">
+              <strong class="text-slate-400">چالش برای فرستا:</strong> فرستا نباید در این لایه گیر کند؛ هزینه تمام‌شده بالا و سود صفر.
+            </div>
+          </div>
+
+          <!-- Layer 2 -->
+          <div class="glass-card p-5 rounded-2xl border-t-2 border-purple-500 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold text-purple-400 uppercase tracking-wider bg-purple-500/10 px-2 py-0.5 rounded">لایه ۲: پلتفرم‌های مدرن MarTech & CDP</span>
+              <span class="text-xs text-emerald-400 font-bold">حاشیه سود: ۶۰-۸۰٪</span>
+            </div>
+            <h3 class="text-base font-bold text-white">مدیانا (Mediana)، اسمارتک (inTrack)</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              شرکت‌هایی که از مرز پیامک عبور کردند. ارائه سناریوهای تعامل خودکار، هاب همه‌کاناله با بله و روبیکا، ردیابی کلیک و وب‌سایت، پوش‌نوتیفیکیشن و سفر مشتری گرافیکی.
+            </p>
+            <div class="p-2.5 rounded-xl bg-purple-950/30 border border-purple-800/40 text-[11px] text-purple-300">
+              <strong class="text-purple-400">هدف استراتژیک فرستا:</strong> جهش به این لایه با ایجاد درگاه هیبرید بله/روبیکا و نانو-لندینگ‌ساز.
+            </div>
+          </div>
+
+          <!-- Layer 3 -->
+          <div class="glass-card p-5 rounded-2xl border-t-2 border-blue-500 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold text-blue-400 uppercase tracking-wider bg-blue-500/10 px-2 py-0.5 rounded">لایه ۳: تخصصی‌ها و ری‌سلرها</span>
+              <span class="text-xs text-blue-400">حاشیه سود: ۱۵-۲۵٪</span>
+            </div>
+            <h3 class="text-base font-bold text-white">SMS.ir، کاوه‌نگار، آموت (آوانک)</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              قهرمانان دولوپرها و سرویس‌های تخصصی. کاوه‌نگار در API و وب‌پوش، آموت در رمز صوتی Voice OTP برای بلک‌لیست، و SMS.ir در پترن‌های سریع باشگاه مشتریان (پیامک سفید).
+            </p>
+            <div class="p-2.5 rounded-xl bg-blue-950/30 border border-blue-800/40 text-[11px] text-blue-300">
+              <strong class="text-blue-400">فرصت همکاری:</strong> ادغام وب‌سرویس آوانک جهت تضمین ۱۰۰٪ تحویل کدهای OTP.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Full Detailed Competitor Matrix Table -->
+        <div class="glass rounded-2xl p-6 overflow-hidden">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-table-list text-blue-400"></i>
+                <span>ماتریس جامع مقایسه ویژگی‌های فنی ۸ بازیگر بازار تلکام</span>
+              </h3>
+              <p class="text-xs text-slate-400">مقایسه قابلیت‌های فنی، زیرساخت، تجربه توسعه‌دهنده و مدل‌های تجاری</p>
+            </div>
+            <span class="text-xs text-slate-500">منبع داده: تست‌های میدانی و مهندسی معکوس آذر ۱۴۰۵</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs text-slate-300 border-collapse" id="competitor-table">
+              <thead class="bg-slate-900/90 text-slate-400 border-b border-slate-700">
+                <tr>
+                  <th class="p-3.5 font-bold text-white">شرکت / پلتفرم</th>
+                  <th class="p-3.5">دسته‌بندی</th>
+                  <th class="p-3.5">پیام‌رسان بومی (بله/روبیکا)</th>
+                  <th class="p-3.5">پلتفرم داده و ردیابی (CDP)</th>
+                  <th class="p-3.5">سفر مشتری (Journey)</th>
+                  <th class="p-3.5">تماس صوتی (Voice OTP)</th>
+                  <th class="p-3.5">مدیریت تیم و هم‌تیمی‌ها</th>
+                  <th class="p-3.5">سرعت وب‌سرویس پترن</th>
+                  <th class="p-3.5 text-center">امتیاز بلوغ (از ۱۰۰)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80">
+                
+                <!-- 1. Mediana -->
+                <tr class="hover:bg-slate-800/40 transition comp-row" data-category="martech">
+                  <td class="p-3.5 font-bold text-white flex items-center gap-2">
+                    <span class="w-6 h-6 rounded bg-purple-600/30 text-purple-400 flex items-center justify-center font-black text-xs">M</span>
+                    <span>مدیانا (Mediana)</span>
+                  </td>
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 text-[10px]">MarTech Suite</span></td>
+                  <td class="p-3.5 text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i> کامل (بله، روبیکا، واتس‌اپ)</td>
+                  <td class="p-3.5 text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i> وب‌ترک و ایونت</td>
+                  <td class="p-3.5 text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i> اتوماسیون سناریوها</td>
+                  <td class="p-3.5 text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i> تلفن ابری + کد صوتی</td>
+                  <td class="p-3.5 text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i> سطوح دسترسی پیشرفته</td>
+                  <td class="p-3.5 text-blue-400">زیر ۳ ثانیه (اشتراکی)</td>
+                  <td class="p-3.5 text-center font-bold text-emerald-400">۹۴</td>
+                </tr>
+
+                <!-- 2. Smartech -->
+                <tr class="hover:bg-slate-800/40 transition comp-row" data-category="martech">
+                  <td class="p-3.5 font-bold text-white flex items-center gap-2">
+                    <span class="w-6 h-6 rounded bg-blue-600/30 text-blue-400 flex items-center justify-center font-black text-xs">S</span>
+                    <span>اسمارتک (inTrack)</span>
+                  </td>
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 text-[10px]">Enterprise CDP</span></td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> فقط پوش و وب</td>
+                  <td class="p-3.5 text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i> عمیق سازمانی (Enterprise)</td>
+                  <td class="p-3.5 text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i> Journey Designer کامل</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i> دسترسی‌های سازمانی</td>
+                  <td class="p-3.5 text-blue-400">سریع (مخصوص دیجی‌کالا)</td>
+                  <td class="p-3.5 text-center font-bold text-emerald-400">۹۱</td>
+                </tr>
+
+                <!-- 3. SMS.ir -->
+                <tr class="hover:bg-slate-800/40 transition comp-row" data-category="developer">
+                  <td class="p-3.5 font-bold text-white flex items-center gap-2">
+                    <span class="w-6 h-6 rounded bg-amber-600/30 text-amber-400 flex items-center justify-center font-black text-xs">I</span>
+                    <span>ایده‌پردازان (SMS.ir)</span>
+                  </td>
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 text-[10px]">Aggregator/Reseller</span></td>
+                  <td class="p-3.5 text-amber-400"><i class="fa-solid fa-circle-half-stroke ml-1"></i> فقط پیام‌رسان بله</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> زمان‌بندی ساده</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i> هم‌تیمی‌ها (Teammates)</td>
+                  <td class="p-3.5 text-emerald-400">فوق‌سریع (Fast OTP)</td>
+                  <td class="p-3.5 text-center font-bold text-blue-400">۷۸</td>
+                </tr>
+
+                <!-- 4. Kavenegar -->
+                <tr class="hover:bg-slate-800/40 transition comp-row" data-category="developer">
+                  <td class="p-3.5 font-bold text-white flex items-center gap-2">
+                    <span class="w-6 h-6 rounded bg-indigo-600/30 text-indigo-400 flex items-center justify-center font-black text-xs">K</span>
+                    <span>کاوه‌نگار (Kavenegar)</span>
+                  </td>
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 text-[10px]">Developer-First</span></td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-amber-400"><i class="fa-solid fa-circle-check ml-1"></i> تماس صوتی TTS ساده</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> تک کاربره</td>
+                  <td class="p-3.5 text-emerald-400">عالی (LookUp Service)</td>
+                  <td class="p-3.5 text-center font-bold text-blue-400">۷۵</td>
+                </tr>
+
+                <!-- 5. Amoot / Avanak -->
+                <tr class="hover:bg-slate-800/40 transition comp-row" data-category="developer">
+                  <td class="p-3.5 font-bold text-white flex items-center gap-2">
+                    <span class="w-6 h-6 rounded bg-cyan-600/30 text-cyan-400 flex items-center justify-center font-black text-xs">A</span>
+                    <span>آموت / آوانک (Avanak)</span>
+                  </td>
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 text-[10px]">Voice & Telecom</span></td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-emerald-400"><i class="fa-solid fa-star ml-1"></i> پیشرو بازار (Voice OTP)</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ساده</td>
+                  <td class="p-3.5 text-blue-400">پاسخ تلفنی بلادرنگ</td>
+                  <td class="p-3.5 text-center font-bold text-cyan-400">۷۲</td>
+                </tr>
+
+                <!-- 6. Magfa -->
+                <tr class="hover:bg-slate-800/40 transition comp-row" data-category="telecom">
+                  <td class="p-3.5 font-bold text-white flex items-center gap-2">
+                    <span class="w-6 h-6 rounded bg-slate-700 text-slate-300 flex items-center justify-center font-black text-xs">۳</span>
+                    <span>مگفا (سرشماره ۳۰۰۰)</span>
+                  </td>
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-700 text-slate-300 text-[10px]">National CP</span></td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> منسوخ</td>
+                  <td class="p-3.5 text-slate-400">کند و پروتکل قدیمی</td>
+                  <td class="p-3.5 text-center font-bold text-slate-400">۵۰</td>
+                </tr>
+
+                <!-- 7. Atieh Dadeh Pardaz -->
+                <tr class="hover:bg-slate-800/40 transition comp-row" data-category="telecom">
+                  <td class="p-3.5 font-bold text-white flex items-center gap-2">
+                    <span class="w-6 h-6 rounded bg-slate-700 text-slate-300 flex items-center justify-center font-black text-xs">۲</span>
+                    <span>آتیه داده‌پرداز (۲۰۰۰)</span>
+                  </td>
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-700 text-slate-300 text-[10px]">Banking CP / Chabok</span></td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-amber-400"><i class="fa-solid fa-circle-check ml-1"></i> در چابک پوش</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> محدود</td>
+                  <td class="p-3.5 text-slate-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i> سازمانی بانکی</td>
+                  <td class="p-3.5 text-emerald-400">بسیار سریع بانکی</td>
+                  <td class="p-3.5 text-center font-bold text-blue-400">۶۹</td>
+                </tr>
+
+                <!-- 8. PersiaFava CURRENT -->
+                <tr class="hover:bg-slate-800/40 transition bg-rose-950/20 comp-row" data-category="telecom">
+                  <td class="p-3.5 font-bold text-rose-400 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded bg-rose-600/30 text-rose-400 flex items-center justify-center font-black text-xs">P</span>
+                    <span>فرستا (وضعیت فعلی شما)</span>
+                  </td>
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px]">Legacy Monolith</span></td>
+                  <td class="p-3.5 text-rose-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-rose-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-rose-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد (فقط منشی پیامکی)</td>
+                  <td class="p-3.5 text-rose-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد</td>
+                  <td class="p-3.5 text-rose-500"><i class="fa-solid fa-circle-xmark ml-1"></i> ندارد (تک کاربر)</td>
+                  <td class="p-3.5 text-amber-400">متوسط (نیاز به خط اختصاصی)</td>
+                  <td class="p-3.5 text-center font-bold text-rose-400">۳۵</td>
+                </tr>
+
+                <!-- TARGET SPEC: PERSIAFAVA TARGET -->
+                <tr class="hover:bg-slate-800/40 transition bg-emerald-950/30 border-2 border-emerald-500/40 comp-row" data-category="martech">
+                  <td class="p-3.5 font-extrabold text-emerald-400 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded bg-emerald-500 text-slate-950 flex items-center justify-center font-black text-xs">★</span>
+                    <span>فرستا (معماری هدف آریا)</span>
+                  </td>
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">Omnichannel Hub</span></td>
+                  <td class="p-3.5 text-emerald-300 font-bold"><i class="fa-solid fa-circle-check ml-1"></i> بات بله و روبیکا</td>
+                  <td class="p-3.5 text-emerald-300 font-bold"><i class="fa-solid fa-circle-check ml-1"></i> ردیاب نانو-لندینگ و کلیک</td>
+                  <td class="p-3.5 text-emerald-300 font-bold"><i class="fa-solid fa-circle-check ml-1"></i> ریتارگتینگ هوشمند لید داغ</td>
+                  <td class="p-3.5 text-emerald-300 font-bold"><i class="fa-solid fa-circle-check ml-1"></i> ادغام صوتی آوانک (Voice)</td>
+                  <td class="p-3.5 text-emerald-300 font-bold"><i class="fa-solid fa-circle-check ml-1"></i> هم‌تیمی و ساب‌اکانت</td>
+                  <td class="p-3.5 text-emerald-300 font-bold">زیر ۲ ثانیه (۳ خط اشتراکی)</td>
+                  <td class="p-3.5 text-center font-black text-emerald-300 text-sm">۹۵</td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Radar Comparison Chart (Chart.js) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="glass p-5 rounded-2xl lg:col-span-2">
+            <h4 class="text-sm font-bold text-white mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-chart-radar text-blue-400"></i>
+              <span>نمودار رادار مقایسه ۶ بعدی بلوغ محصولی (PersiaFava Target vs Competitors)</span>
+            </h4>
+            <div class="h-80 w-full flex items-center justify-center">
+              <canvas id="competitorRadarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass p-5 rounded-2xl flex flex-col justify-between">
+            <div>
+              <h4 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-lightbulb text-amber-400"></i>
+                <span>نتیجه‌گیری راهبردی برای فرستا:</span>
+              </h4>
+              <ul class="text-xs text-slate-300 space-y-3 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-circle-arrow-left text-blue-400 mt-0.5"></i>
+                  <span><strong>فرار از تله پیامک خام:</strong> رقابت در قیمت پیامک با مگفا و همراه اول باخت قطعی است؛ ارزش افزوده باید در لایه CDP و تعامل باشد.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-circle-arrow-left text-purple-400 mt-0.5"></i>
+                  <span><strong>سلاح بله و روبیکا:</strong> مدیانا با فعال کردن کانال بله توانسته هزینه مشتریان را تا ۶۵٪ کاهش و سود خود را ۱۰ برابر کند.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-circle-arrow-left text-emerald-400 mt-0.5"></i>
+                  <span><strong>۳ خط اشتراکی:</strong> الزام کاربر به خرید خط اختصاصی (۳۰۰۰ یا ۲۰۰۰) بزرگترین عامل ریزش در مرحله آنبوردینگ است؛ خط اشتراکی OTP این گلوگاه را باز می‌کند.</span>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="mt-4 p-3 rounded-xl bg-blue-950/40 border border-blue-800/40 text-[11px] text-blue-300">
+              <i class="fa-solid fa-shield-halved ml-1"></i> پیاده‌سازی معماری هدف، فرستا را از رتبه هشتم به جمع <strong>۳ پلتفرم برتر کشور</strong> می‌رساند.
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 2: LIVE ARCHITECTURE DIAGRAMS -->
+      <!-- ===================================================================== -->
+      <section id="sec-architecture" class="space-y-6 hidden">
+        
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm">
+                <i class="fa-solid fa-diagram-project"></i>
+              </span>
+              <span>معماری هدف فرستا و دیاگرام‌های زنده تعاملی (Target Architecture)</span>
+            </h2>
+            <p class="text-xs md:text-sm text-slate-400 mt-1">
+              پایپ‌لاین ارسال آبشاری (Omnichannel Waterfall)، خط لوله رویدادهای داده (CDP) و زیرساخت اتصال SMPP با مانیتورینگ سلامت
+            </p>
+          </div>
+
+          <!-- Diagram Selector Tabs -->
+          <div class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+            <button onclick="switchDiagram('waterfall')" id="diag-btn-waterfall" class="diag-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition">۱. آبشار همه‌کاناله</button>
+            <button onclick="switchDiagram('cdp')" id="diag-btn-cdp" class="diag-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">۲. خط لوله داده CDP</button>
+            <button onclick="switchDiagram('smpp')" id="diag-btn-smpp" class="diag-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">۳. درگاه‌های SMPP</button>
+          </div>
+        </div>
+
+        <!-- DIAGRAM 1: OMNICHANNEL WATERFALL FALLBACK FLOW -->
+        <div id="diagram-view-waterfall" class="glass rounded-2xl p-6 space-y-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-shuffle text-emerald-400"></i>
+                <span>پایپ‌لاین ارسال آبشاری: بله/روبیکا ← پیامک مخابرات ← تماس صوتی رمز یک‌بارمصرف</span>
+              </h3>
+              <p class="text-xs text-slate-400">در صورت عدم تحویل یا بلک‌لیست بودن در هر مرحله، روتر پیام را خودکار به گام بعد هدایت می‌کند</p>
+            </div>
+            
+            <button onclick="simulateLiveRouting()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-2 shadow-lg shadow-emerald-600/30">
+              <i class="fa-solid fa-play"></i>
+              <span>اجرای شبیه‌سازی بسته‌ها</span>
+            </button>
+          </div>
+
+          <!-- Visual Flowchart SVG / Interactive Cards -->
+          <div class="relative bg-slate-950/70 rounded-2xl p-6 border border-slate-800 overflow-x-auto">
+            
+            <div class="min-w-[850px] flex items-center justify-between gap-4 relative py-8">
+              
+              <!-- Step 0: Ingestion -->
+              <div id="node-trigger" class="glass-card p-4 rounded-xl w-48 text-center border-blue-500/40 relative z-10 transition duration-500">
+                <div class="w-10 h-10 rounded-full bg-blue-500/20 text-blue-400 mx-auto flex items-center justify-center mb-2 text-lg">
+                  <i class="fa-solid fa-terminal"></i>
+                </div>
+                <div class="text-xs font-bold text-white">رویداد ارسال (OTP API)</div>
+                <div class="text-[10px] text-slate-400 mt-1">REST API / Webhook</div>
+                <span class="inline-block mt-2 text-[9px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">دریافت بسته (t=0s)</span>
+              </div>
+
+              <!-- Arrow 1 -->
+              <div class="flex-1 flex flex-col items-center relative">
+                <span class="text-[9px] text-slate-500 mb-1">بررسی دسترسی</span>
+                <div class="w-full h-1 bg-slate-700 relative overflow-hidden rounded">
+                  <div id="packet-1" class="w-4 h-full bg-blue-400 rounded transition-all duration-700"></div>
+                </div>
+                <i class="fa-solid fa-angle-left text-slate-600 mt-1"></i>
+              </div>
+
+              <!-- Step 1: Domestic Messengers -->
+              <div id="node-messenger" class="glass-card p-4 rounded-xl w-56 text-center border-emerald-500/30 relative z-10 transition duration-500">
+                <div class="absolute -top-3 right-4 bg-emerald-500 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full">
+                  گام ۱: کمترین هزینه
+                </div>
+                <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center mb-2 text-lg">
+                  <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <div class="text-xs font-bold text-white">بات بله و روبیکا</div>
+                <div class="text-[10px] text-emerald-400 mt-0.5">تعرفه: ~۱۵ تومان (-۷۰٪)</div>
+                <div class="text-[10px] text-slate-400 mt-1">مهلت سین: ۱۸۰ ثانیه</div>
+                <span id="status-messenger" class="inline-block mt-2 text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">در انتظار ترافیک</span>
+              </div>
+
+              <!-- Arrow 2: Fallback -->
+              <div class="flex-1 flex flex-col items-center relative">
+                <span class="text-[9px] text-rose-400 mb-1">در صورت عدم تحویل</span>
+                <div class="w-full h-1 bg-slate-700 relative overflow-hidden rounded">
+                  <div id="packet-2" class="w-4 h-full bg-amber-400 rounded transition-all duration-700"></div>
+                </div>
+                <i class="fa-solid fa-angle-left text-slate-600 mt-1"></i>
+              </div>
+
+              <!-- Step 2: SMS SMPP -->
+              <div id="node-sms" class="glass-card p-4 rounded-xl w-56 text-center border-amber-500/30 relative z-10 transition duration-500">
+                <div class="absolute -top-3 right-4 bg-amber-500 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full">
+                  گام ۲: مخابرات (SMS)
+                </div>
+                <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 mx-auto flex items-center justify-center mb-2 text-lg">
+                  <i class="fa-solid fa-comment-sms"></i>
+                </div>
+                <div class="text-xs font-bold text-white">درگاه‌های SMPP اپراتورها</div>
+                <div class="text-[10px] text-amber-400 mt-0.5">تعرفه: ~۱۶۵ تومان</div>
+                <div class="text-[10px] text-slate-400 mt-1">همراه اول، ایرانسل، رایتل</div>
+                <span id="status-sms" class="inline-block mt-2 text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">در انتظار ترافیک</span>
+              </div>
+
+              <!-- Arrow 3: Fallback Voice -->
+              <div class="flex-1 flex flex-col items-center relative">
+                <span class="text-[9px] text-rose-400 mb-1">بلک‌لیست یا خطای DLR</span>
+                <div class="w-full h-1 bg-slate-700 relative overflow-hidden rounded">
+                  <div id="packet-3" class="w-4 h-full bg-purple-400 rounded transition-all duration-700"></div>
+                </div>
+                <i class="fa-solid fa-angle-left text-slate-600 mt-1"></i>
+              </div>
+
+              <!-- Step 3: Voice OTP -->
+              <div id="node-voice" class="glass-card p-4 rounded-xl w-56 text-center border-purple-500/30 relative z-10 transition duration-500">
+                <div class="absolute -top-3 right-4 bg-purple-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full">
+                  گام ۳: تحویل تضمینی
+                </div>
+                <div class="w-10 h-10 rounded-full bg-purple-500/20 text-purple-400 mx-auto flex items-center justify-center mb-2 text-lg">
+                  <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <div class="text-xs font-bold text-white">تماس صوتی گویا (Voice OTP)</div>
+                <div class="text-[10px] text-purple-400 mt-0.5">سرویس آوانک / IVR</div>
+                <div class="text-[10px] text-slate-400 mt-1">تضمین عبور ۱۰۰٪ بلک‌لیست</div>
+                <span id="status-voice" class="inline-block mt-2 text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">در انتظار ترافیک</span>
+              </div>
+
+            </div>
+
+            <!-- Simulation Log Output -->
+            <div class="mt-4 p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-mono text-slate-300">
+              <div class="flex justify-between items-center mb-1 text-[11px] text-slate-400 border-b border-slate-800 pb-1">
+                <span><i class="fa-solid fa-terminal text-blue-400 ml-1"></i> لاگ زنده شبیه‌ساز روتر (Live Engine Trace):</span>
+                <span id="sim-timestamp" class="text-slate-500"> آماده شبیه‌سازی</span>
+              </div>
+              <div id="sim-log-text" class="text-slate-400 text-[11px]">
+                &gt; دکمه «اجرای شبیه‌سازی بسته‌ها» را بزنید تا رفتار هوشمند روتر آبشاری را مشاهده کنید.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- DIAGRAM 2: CDP EVENT PIPELINE & NANO-LANDINGS -->
+        <div id="diagram-view-cdp" class="glass rounded-2xl p-6 space-y-6 hidden">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-chart-line text-purple-400"></i>
+              <span>خط لوله رویدادهای رفتاری (CDP)، نانو-لندینگ و ردیابی کلیک</span>
+            </h3>
+            <p class="text-xs text-slate-400">تبدیل پیامک خشک به ابزار تعاملی؛ ساخت مینی‌پیج ۱ دقیقه‌ای و ریتارگتینگ هوشمند</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            
+            <!-- Step A: Ingestion -->
+            <div class="glass-card p-4 rounded-xl space-y-2">
+              <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">۱</div>
+              <h4 class="text-xs font-bold text-white">جمع‌آوری ایونت‌ها (Ingest)</h4>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                ارسال ایونت‌های بازدید، سبد خرید رها شده و ورود از طریق JS SDK فرستا در سایت مشتریان به صف Kafka.
+              </p>
+              <div class="text-[10px] text-blue-400 font-mono">POST /api/v1/track/event</div>
+            </div>
+
+            <!-- Step B: Nano-Landing -->
+            <div class="glass-card p-4 rounded-xl space-y-2">
+              <div class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold">۲</div>
+              <h4 class="text-xs font-bold text-white">نانو-لندینگ‌ساز اختصاصی</h4>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                تولید صفحه موبایلی فروش در پنل + تولید خودکار شورت‌لینک اختصاصی برای هر شماره همراه: <code class="text-purple-300">frst.ir/x9A</code>
+              </p>
+              <div class="text-[10px] text-purple-400 font-mono">Click Attribution Engine</div>
+            </div>
+
+            <!-- Step C: Processing & Segments -->
+            <div class="glass-card p-4 rounded-xl space-y-2">
+              <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">۳</div>
+              <h4 class="text-xs font-bold text-white">پایگاه داده ClickHouse</h4>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                ذخیره بلادرنگ میلیاردها ایونت کلیک و دسته‌بندی خودکار کاربر در سگمنت «لیدهای داغ» یا «علاقه‌مند به خرید».
+              </p>
+              <div class="text-[10px] text-emerald-400 font-mono">Real-time Stream DB</div>
+            </div>
+
+            <!-- Step D: Auto Retargeting -->
+            <div class="glass-card p-4 rounded-xl space-y-2">
+              <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">۴</div>
+              <h4 class="text-xs font-bold text-white">ریتارگتینگ هوشمند خودکار</h4>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                ارسال خودکار کد تخفیف ویژه به کاربرانی که روی لندینگ کلیک کردند اما خرید نکردند ظرف ۲ ساعت بعد.
+              </p>
+              <div class="text-[10px] text-amber-400 font-mono">Conversion Booster</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- DIAGRAM 3: CARRIER SMPP GATEWAYS & HEALTH MONITOR -->
+        <div id="diagram-view-smpp" class="glass rounded-2xl p-6 space-y-6 hidden">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-server text-cyan-400"></i>
+              <span>معماری درگاه‌های مخابراتی SMPP و مانیتورینگ سلامت بلادرنگ اپراتورها</span>
+            </h3>
+            <p class="text-xs text-slate-400">سشن‌های اتصال به مگفا، آتیه، همراه اول و ایرانسل به همراه سوئیچ فیوز (Circuit Breaker)</p>
+          </div>
+
+          <!-- Live Carrier Health Simulator Widget -->
+          <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3">
+            
+            <!-- Carrier 1: Hamrah Aval 1000 -->
+            <div class="glass-card p-3 rounded-xl border-t-2 border-emerald-500">
+              <div class="flex justify-between items-center text-[10px] text-slate-400 mb-1">
+                <span>همراه اول (۱۰۰۰)</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="text-sm font-bold text-white">پایدار (۹۹.۶٪)</div>
+              <div class="text-[10px] text-slate-400 mt-1">تاخیر: <span class="text-emerald-400 font-mono">۱.۲s</span></div>
+              <div class="text-[9px] text-slate-500">TPS: ۴۵۰ msg/s</div>
+            </div>
+
+            <!-- Carrier 2: Atieh 2000 -->
+            <div class="glass-card p-3 rounded-xl border-t-2 border-emerald-500">
+              <div class="flex justify-between items-center text-[10px] text-slate-400 mb-1">
+                <span>آتیه (۲۰۰۰)</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="text-sm font-bold text-white">پایدار (۹۹.۲٪)</div>
+              <div class="text-[10px] text-slate-400 mt-1">تاخیر: <span class="text-emerald-400 font-mono">۰.۹s</span></div>
+              <div class="text-[9px] text-slate-500">TPS: ۷۰۰ msg/s</div>
+            </div>
+
+            <!-- Carrier 3: Magfa 3000 -->
+            <div class="glass-card p-3 rounded-xl border-t-2 border-amber-500">
+              <div class="flex justify-between items-center text-[10px] text-slate-400 mb-1">
+                <span>مگفا (۳۰۰۰)</span>
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              </div>
+              <div class="text-sm font-bold text-white">ترافیک سنگین</div>
+              <div class="text-[10px] text-slate-400 mt-1">تاخیر: <span class="text-amber-400 font-mono">۴.۸s</span></div>
+              <div class="text-[9px] text-slate-500">TPS: ۳۱۰ msg/s</div>
+            </div>
+
+            <!-- Carrier 4: Irancell 9000 -->
+            <div class="glass-card p-3 rounded-xl border-t-2 border-emerald-500">
+              <div class="flex justify-between items-center text-[10px] text-slate-400 mb-1">
+                <span>ایرانسل (۹۰۰۰)</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="text-sm font-bold text-white">پایدار (۹۹.۸٪)</div>
+              <div class="text-[10px] text-slate-400 mt-1">تاخیر: <span class="text-emerald-400 font-mono">۰.۷s</span></div>
+              <div class="text-[9px] text-slate-500">TPS: ۶۰۰ msg/s</div>
+            </div>
+
+            <!-- Carrier 5: Bale Bot -->
+            <div class="glass-card p-3 rounded-xl border-t-2 border-blue-500">
+              <div class="flex justify-between items-center text-[10px] text-slate-400 mb-1">
+                <span>بات بله (Bale)</span>
+                <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+              </div>
+              <div class="text-sm font-bold text-white">عالی (۱۰۰٪)</div>
+              <div class="text-[10px] text-slate-400 mt-1">تاخیر: <span class="text-blue-400 font-mono">۰.۴s</span></div>
+              <div class="text-[9px] text-slate-500">API Webhook</div>
+            </div>
+
+            <!-- Carrier 6: Avanak Voice -->
+            <div class="glass-card p-3 rounded-xl border-t-2 border-purple-500">
+              <div class="flex justify-between items-center text-[10px] text-slate-400 mb-1">
+                <span>آوانک (صوتی)</span>
+                <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+              </div>
+              <div class="text-sm font-bold text-white">آماده (۱۰۰٪)</div>
+              <div class="text-[10px] text-slate-400 mt-1">تاخیر: <span class="text-purple-400 font-mono">۱.۸s</span></div>
+              <div class="text-[9px] text-slate-500">IVR Line</div>
+            </div>
+
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300 flex items-center justify-between">
+            <div>
+              <strong class="text-white">قانون مدارشکن (Circuit Breaker Rule):</strong>
+              اگر نرخ خطای هر سرشماره بیش از ۵ درصد در بازه ۲ دقیقه‌ای شود، ترافیک OTP خودکار به خط موازی سوییچ می‌کند.
+            </div>
+            <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[11px]">فعال (Active)</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 3: INTERACTIVE WHITEBOARD & GANTT ROADMAP -->
+      <!-- ===================================================================== -->
+      <section id="sec-roadmap" class="space-y-6 hidden">
+        
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-sm">
+                <i class="fa-solid fa-timeline"></i>
+              </span>
+              <span>وایت‌برد تعاملی و زمان‌بندی گانت فازهای اجرایی (Execution Roadmap)</span>
+            </h2>
+            <p class="text-xs md:text-sm text-slate-400 mt-1">
+              برنامه زمانی مرحله‌به‌مرحله تا خرداد ۱۴۰۶ با قابلیت فیلتر بر اساس اسکواد و اولویت
+            </p>
+          </div>
+
+          <!-- Roadmap Filter Controls -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <select id="roadmap-squad-filter" onchange="filterRoadmap()" class="bg-slate-900 text-xs text-slate-300 rounded-xl px-3 py-2 border border-slate-700 focus:outline-none">
+              <option value="all">همه اسکوادها</option>
+              <option value="telecom">اسکواد تلکام و درگاه‌ها</option>
+              <option value="growth">اسکواد تعامل و رشد (MarTech)</option>
+              <option value="devex">اسکواد توسعه‌دهندگان (DevEx)</option>
+              <option value="platform">اسکواد پلتفرم و سازمانی</option>
+            </select>
+
+            <select id="roadmap-priority-filter" onchange="filterRoadmap()" class="bg-slate-900 text-xs text-slate-300 rounded-xl px-3 py-2 border border-slate-700 focus:outline-none">
+              <option value="all">همه اولویت‌ها</option>
+              <option value="P0">فقط P0 (حیاتی)</option>
+              <option value="P1">فقط P1 (بالا)</option>
+              <option value="P2">فقط P2 (متوسط)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Gantt-Style Execution Timeline -->
+        <div class="space-y-6" id="roadmap-container">
+          
+          <!-- Phase 1 -->
+          <div class="glass-card p-5 rounded-2xl border-r-4 border-blue-500 roadmap-card" data-squad="telecom devex" data-priority="P0">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded bg-blue-500/20 text-blue-400 font-bold text-xs">فاز ۱ (هفته جاری - قبل از خروج آریا)</span>
+                <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">اولویت P0</span>
+              </div>
+              <span class="text-xs text-emerald-400 font-medium"><i class="fa-solid fa-check-double ml-1"></i> وضعیت: ۱۰۰٪ مستند و آماده</span>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">مستندسازی جامع ۲۷ مسیر پنل فرستا، معماری درگاه‌ها و کلیدهای فنی</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">
+              ثبت کامل کتابچه وب‌سرویس در قالب Markdown و HTML، آماده‌سازی فایل رسمی Postman با ۲۳ تست خودکار، اجرای ممیزی کیفی با Spectral و تحویل شفاف به مدیریت.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-file-lines text-blue-400"></i>
+                <span>کتابچه وب‌سرویس (Master_SMS_Docs)</span>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-box text-emerald-400"></i>
+                <span>کالکشن Postman با CI/CD Newman</span>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-key text-amber-400"></i>
+                <span>سند واگذاری کلیدها و دسترسی‌ها</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="glass-card p-5 rounded-2xl border-r-4 border-emerald-500 roadmap-card" data-squad="telecom devex" data-priority="P0">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 font-bold text-xs">فاز ۲ (ماه اول - دی ۱۴۰۵)</span>
+                <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">اولویت P0</span>
+              </div>
+              <span class="text-xs text-slate-400 font-medium">زمان تخمینی: ۴ هفته کاری</span>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">موتور ارسال هیبرید بله/روبیکا با فال‌بک SMS + ۳ خط اشتراکی</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">
+              راه‌اندازی سرویس اتصال به بات بله و روبیکا. پیام ابتدا در بله تست می‌شود؛ در صورت عدم تحویل ظرف ۱۸۰ ثانیه، پیامک مخابراتی شلیک می‌گردد. همچنین تخصیص ۳ سرشماره اشتراکی پیش‌فرض (OTP, Event, Club) برای وب‌سرویس پترن.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-robot text-emerald-400"></i>
+                <span>API بات بله و وب‌هوک وضعیت</span>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-amber-400"></i>
+                <span>Fast OTP Pattern زیر ۳ ثانیه</span>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-sim-card text-blue-400"></i>
+                <span>۳ خط اشتراکی بدون هزینه خط</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="glass-card p-5 rounded-2xl border-r-4 border-purple-500 roadmap-card" data-squad="growth" data-priority="P1">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded bg-purple-500/20 text-purple-400 font-bold text-xs">فاز ۳ (ماه دوم و سوم - بهمن و اسفند ۱۴۰۵)</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">اولویت P1</span>
+              </div>
+              <span class="text-xs text-slate-400 font-medium">زمان تخمینی: ۸ هفته کاری</span>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">نانو-لندینگ‌ساز واکنش‌گرا + ردیابی کلیک و ریتارگتینگ خودکار</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">
+              ابزار ساخت مینی‌پیج ۱ دقیقه‌ای در پنل فرستا با قالب‌های آماده فروشگاهی، تولید شورت‌لینک اختصاصی برای هر شماره موبایل، رصد دقیق کلیک‌ها و ایجاد خودکار کمپین ریتارگتینگ پیامکی برای علاقه‌مندان.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-mobile-screen text-purple-400"></i>
+                <span>نانو-لندینگ‌ساز بدون کدنویسی</span>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-link text-cyan-400"></i>
+                <span>شورت‌لینک ردیاب frst.ir</span>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-bullseye text-rose-400"></i>
+                <span>کمپین‌های تست A/B متن پیام</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phase 4 -->
+          <div class="glass-card p-5 rounded-2xl border-r-4 border-cyan-500 roadmap-card" data-squad="platform telecom" data-priority="P1">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-400 font-bold text-xs">فاز ۴ (ماه چهارم - فروردین ۱۴۰۶)</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">اولویت P1</span>
+              </div>
+              <span class="text-xs text-slate-400 font-medium">زمان تخمینی: ۴ هفته کاری</span>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">مدیریت تیم‌ها و هم‌تیمی‌ها (RBAC) + ادغام تماس صوتی Voice OTP</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">
+              امکان تعریف پرسنل با سطوح دسترسی گوناگون (حسابدار، اپراتور، مدیر)، کیف‌پول سازمانی با فاکتور رسمی، و اتصال درگاه صوتی آوانک جهت تضمین عبور ۱۰۰٪ از لیست سیاه پیامک تبلیغاتی.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-users text-cyan-400"></i>
+                <span>ساب‌اکانت و سطوح دسترسی</span>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-wallet text-emerald-400"></i>
+                <span>کیف پول و فاکتور سازمانی</span>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-phone-flip text-purple-400"></i>
+                <span>ادغام Voice OTP آوانک</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phase 5 -->
+          <div class="glass-card p-5 rounded-2xl border-r-4 border-indigo-500 roadmap-card" data-squad="devex platform" data-priority="P2">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-400 font-bold text-xs">فاز ۵ (ماه پنجم و ششم - اردیبهشت و خرداد ۱۴۰۶)</span>
+                <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 text-[10px] font-bold">اولویت P2</span>
+              </div>
+              <span class="text-xs text-slate-400 font-medium">زمان تخمینی: ۸ هفته کاری</span>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">ویجت تک‌کلیکه Web OTP، افزونه‌های وردپرس و کلاسترینگ دیتابیس</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">
+              پلاگین رسمی وردپرس/ووکامرس، اسکریپت JS دراپ‌این برای سایت‌ها، کلاسترینگ ClickHouse برای پردازش میلیاردها رویداد و مانیتورینگ سلامت درگاه‌ها در هدر پنل.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-brands fa-wordpress text-blue-400"></i>
+                <span>پلاگین رسمی وردپرس/ووکامرس</span>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-code text-cyan-400"></i>
+                <span>ویجت Drop-in JS OTP</span>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-900/60 text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-database text-indigo-400"></i>
+                <span>کلاستر ClickHouse و Kafka</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Interactive Whiteboard & Sticky Notes Component -->
+        <div class="glass rounded-2xl p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <div>
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-note-sticky text-amber-400"></i>
+                <span>وایت‌برد تصمیمات کلیدی معماری (ADRs) و کارت‌های چابک</span>
+              </h3>
+              <p class="text-xs text-slate-400">نکات حیاتی، بدهی‌های فنی و فرصت‌های جهشی کشف‌شده توسط آریا صراف‌زاده</p>
+            </div>
+            
+            <!-- Add Note Trigger -->
+            <button onclick="addStickyNotePrompt()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-400 border border-amber-500/30 text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i>
+              <span>افزودن یادداشت جدید</span>
+            </button>
+          </div>
+
+          <!-- Sticky Notes Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="sticky-board">
+            
+            <!-- Note 1 -->
+            <div class="p-4 rounded-xl bg-amber-950/30 border border-amber-600/40 space-y-2 relative group">
+              <div class="flex justify-between items-start">
+                <span class="text-[10px] font-bold text-amber-400 uppercase">تصمیم معماری (ADR-01)</span>
+                <span class="text-xs text-slate-500"><i class="fa-solid fa-thumbtack text-amber-400"></i></span>
+              </div>
+              <h4 class="text-xs font-bold text-white">پروتکل بله و روبیکا</h4>
+              <p class="text-[11px] text-slate-300 leading-relaxed">
+                برای کاهش وابستگی به پهنای باند خارجی، باید وب‌هوک‌های وضعیت بات بله روی سرورهای داخل کشور (مرکز داده برج میلاد / شاتل) هاست شوند.
+              </p>
+            </div>
+
+            <!-- Note 2 -->
+            <div class="p-4 rounded-xl bg-rose-950/30 border border-rose-600/40 space-y-2 relative group">
+              <div class="flex justify-between items-start">
+                <span class="text-[10px] font-bold text-rose-400 uppercase">بدهی فنی (Technical Debt)</span>
+                <span class="text-xs text-slate-500"><i class="fa-solid fa-triangle-exclamation text-rose-400"></i></span>
+              </div>
+              <h4 class="text-xs font-bold text-white">جداسازی صف لاگ از ارسال</h4>
+              <p class="text-[11px] text-slate-300 leading-relaxed">
+                در پنل فعلی، اینزرت لاگ گزارش‌ها در دیتابیس MySQL روی همان ترد وب‌سرویس انجام می‌شود که در ارسال‌های بالای ۱۰۰۰ TPS سرور را به زانو درمی‌آورد. باید فوری به Kafka منتقل شود.
+              </p>
+            </div>
+
+            <!-- Note 3 -->
+            <div class="p-4 rounded-xl bg-emerald-950/30 border border-emerald-600/40 space-y-2 relative group">
+              <div class="flex justify-between items-start">
+                <span class="text-[10px] font-bold text-emerald-400 uppercase">فرصت درآمدی (Quick Win)</span>
+                <span class="text-xs text-slate-500"><i class="fa-solid fa-coins text-emerald-400"></i></span>
+              </div>
+              <h4 class="text-xs font-bold text-white">بسته‌های پیام سفید (White SMS)</h4>
+              <p class="text-[11px] text-slate-300 leading-relaxed">
+                باشگاه مشتریان و اصناف حاضرند ۳۰٪ بالاتر از تعرفه عادی پرداخت کنند تا پیامشان به بلک‌لیست تحویل شود؛ خط اشتراکی OTP این ظرفیت آماده را نقد می‌کند.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 4: SQUAD BREAKDOWN & OPERATING MODEL -->
+      <!-- ===================================================================== -->
+      <section id="sec-squads" class="space-y-6 hidden">
+        
+        <div>
+          <h2 class="text-2xl font-extrabold text-white flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-sm">
+              <i class="fa-solid fa-users-gear"></i>
+            </span>
+            <span>سازمان مهندسی محصول و ساختار ۴ اسکواد چابک (Product-Led Transformation)</span>
+          </h2>
+          <p class="text-xs md:text-sm text-slate-400 mt-1">
+            گذار از مدل سنتی «یک برنامه‌نویس برای کل سیستم» به سازمان اسکوادی چابک، خودمختار و نتیجه‌محور
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Squad 1 -->
+          <div class="glass-card p-6 rounded-2xl border-t-4 border-blue-500 space-y-4">
+            <div class="flex justify-between items-start">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-base">
+                  <i class="fa-solid fa-tower-broadcast"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-white text-base">اسکواد ۱: تلکام و زیرساخت درگاه‌ها (Telecom Core)</h3>
+                  <p class="text-xs text-slate-400">ماموریت: پایداری ۹۹.۹۹٪، تاخیر زیر ۲ ثانیه و عبور از بلک‌لیست</p>
+                </div>
+              </div>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-bold">بک‌اند و پروتکل</span>
+            </div>
+
+            <div class="space-y-2 text-xs text-slate-300">
+              <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                <strong class="text-white block mb-1">مسئولیت‌ها و دلیوربل‌ها:</strong>
+                سشن‌های SMPP اپراتوری (مگفا، آتیه، ایرانسل)، اتصال وب‌هوک بات بله و روبیکا، درگاه صوتی آوانک و صف‌های ارسال Kafka.
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                <strong class="text-white block mb-1">پشته فنی (Tech Stack):</strong>
+                Golang, Rust, SMPP v3.4, Kafka, Redis, Docker, Prometheus &amp; Grafana.
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                <strong class="text-white block mb-1">شاخص ارزیابی (KPIs):</strong>
+                Uptime 99.99%, P99 Latency &lt; 2000ms, Delivery Success Rate &gt; 99.5%.
+              </div>
+            </div>
+          </div>
+
+          <!-- Squad 2 -->
+          <div class="glass-card p-6 rounded-2xl border-t-4 border-purple-500 space-y-4">
+            <div class="flex justify-between items-start">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-base">
+                  <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-white text-base">اسکواد ۲: پلتفرم تعامل و رشد (Engagement &amp; MarTech)</h3>
+                  <p class="text-xs text-slate-400">ماموریت: افزایش ۴۰٪ نرخ کلیک کمپین‌ها و تبدیل پیامک به فروش</p>
+                </div>
+              </div>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">محصول و داده</span>
+            </div>
+
+            <div class="space-y-2 text-xs text-slate-300">
+              <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                <strong class="text-white block mb-1">مسئولیت‌ها و دلیوربل‌ها:</strong>
+                نانو-لندینگ‌ساز واکنش‌گرا، تولید شورت‌لینک اختصاصی ردیاب (frst.ir)، ریتارگتینگ لیدهای داغ و تست‌های A/B.
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                <strong class="text-white block mb-1">پشته فنی (Tech Stack):</strong>
+                Next.js, Tailwind CSS, TypeScript, ClickHouse, PostgreSQL, Python (Analytics).
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                <strong class="text-white block mb-1">شاخص ارزیابی (KPIs):</strong>
+                میانگین CTR بالای ۸٪، جذب ۵۰۰ فروشگاه فعال در نانو-لندینگ‌ساز، رشد LTV مشتریان.
+              </div>
+            </div>
+          </div>
+
+          <!-- Squad 3 -->
+          <div class="glass-card p-6 rounded-2xl border-t-4 border-emerald-500 space-y-4">
+            <div class="flex justify-between items-start">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-base">
+                  <i class="fa-solid fa-code"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-white text-base">اسکواد ۳: توسعه‌دهندگان و ادغام (DevEx &amp; Integrations)</h3>
+                  <p class="text-xs text-slate-400">ماموریت: ادغام زیر ۵ دقیقه برای هر وبمستر و دولوپر کشور</p>
+                </div>
+              </div>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">دولوپرمحور</span>
+            </div>
+
+            <div class="space-y-2 text-xs text-slate-300">
+              <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                <strong class="text-white block mb-1">مسئولیت‌ها و دلیوربل‌ها:</strong>
+                سرویس پترن سریع Fast OTP، ویجت ورود تک‌کلیکه Web OTP، افزونه رسمی وردپرس و ووکامرس، SDK پایتون، PHP و لاراول.
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                <strong class="text-white block mb-1">پشته فنی (Tech Stack):</strong>
+                PHP, WordPress Plugin API, Node.js, Python, OpenAPI 3.1, Spectral, Postman.
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                <strong class="text-white block mb-1">شاخص ارزیابی (KPIs):</strong>
+                امتیاز ۵ ستاره در مخزن وردپرس، زمان اتصال زیر ۵ دقیقه، صفر خطای اعتبارسنجی API.
+              </div>
+            </div>
+          </div>
+
+          <!-- Squad 4 -->
+          <div class="glass-card p-6 rounded-2xl border-t-4 border-cyan-500 space-y-4">
+            <div class="flex justify-between items-start">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-base">
+                  <i class="fa-solid fa-building-shield"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-white text-base">اسکواد ۴: پلتفرم سازمانی و دسترسی‌ها (Enterprise Platform)</h3>
+                  <p class="text-xs text-slate-400">ماموریت: آماده‌سازی فرستا برای سازمان‌ها و شرکت‌های حقوقی</p>
+                </div>
+              </div>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">اینترپرایز</span>
+            </div>
+
+            <div class="space-y-2 text-xs text-slate-300">
+              <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                <strong class="text-white block mb-1">مسئولیت‌ها و دلیوربل‌ها:</strong>
+                ماژول هم‌تیمی‌ها (Sub-Accounts) با نقش‌های دقیق RBAC، کیف‌پول‌های سازمانی، فاکتور رسمی، لاگ‌های امنیتی و ممیزی.
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                <strong class="text-white block mb-1">پشته فنی (Tech Stack):</strong>
+                Laravel, Node.js, Keycloak/OIDC, Multi-tenant DB, PostgreSQL RLS.
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                <strong class="text-white block mb-1">شاخص ارزیابی (KPIs):</strong>
+                جذب ۳۰ اکانت سازمانی جدید، ممیزی امنیتی سالانه بدون باگ بحرانی، تیکت پشتیبانی صفر.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Design System & Engineering Standard Callout -->
+        <div class="glass p-6 rounded-2xl border border-slate-800 space-y-3">
+          <h4 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-palette text-pink-400"></i>
+            <span>استاندارد دیزاین‌سیستم و یکپارچگی پنل (UI/UX Design System Standard)</span>
+          </h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            علت اصلی ضعف و ناهماهنگی پنل فعلی فرستا، نبود دیزاین‌سیستم متمرکز است که موجب شده فرم‌ها، دکمه‌ها و جداول در هر صفحه ظاهر متفاوتی داشته باشند. تمامی اسکوادها باید از <strong>کامپوننت‌های مشترک React/Tailwind بر پایه فونت وزیرمتن</strong> استفاده نمایند تا تجربه کاربری در تراز مدرن‌ترین برنامه‌های وب دنیا قرار گیرد.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 5: KPIS & INTERACTIVE FINANCIAL ROI SIMULATOR -->
+      <!-- ===================================================================== -->
+      <section id="sec-kpi" class="space-y-6 hidden">
+        
+        <div>
+          <h2 class="text-2xl font-extrabold text-white flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-sm">
+              <i class="fa-solid fa-calculator"></i>
+            </span>
+            <span>ماشین‌حساب تعاملی بازگشت سرمایه (Interactive ROI &amp; Margin Simulator)</span>
+          </h2>
+          <p class="text-xs md:text-sm text-slate-400 mt-1">
+            محاسبه زنده صرفه‌جویی مالی مشتریان و جهش حاشیه سود شرکت فرستا بر اساس حجم ترافیک ماهانه
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Simulator Controls (Left Column) -->
+          <div class="glass p-6 rounded-2xl lg:col-span-6 space-y-5">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-sliders text-cyan-400"></i>
+              <span>متغیرهای ترافیک و کانال‌های ارسال:</span>
+            </h3>
+
+            <!-- Slider 1: Monthly OTP Volume -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-center text-xs">
+                <span class="text-slate-300 font-medium">حجم ارسال ماهانه کدهای تایید (OTP):</span>
+                <span id="slider-vol-val" class="font-bold text-cyan-400 font-mono text-sm">۱,۰۰۰,۰۰۰ پیام</span>
+              </div>
+              <input type="range" id="slider-volume" min="100000" max="10000000" step="100000" value="1000000" oninput="calculateROI()" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400">
+              <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                <span>۱۰۰ هزار</span>
+                <span>۵ میلیون</span>
+                <span>۱۰ میلیون پیام/ماه</span>
+              </div>
+            </div>
+
+            <!-- Slider 2: Domestic Messenger Share -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-center text-xs">
+                <span class="text-slate-300 font-medium">سهم جذب در پیام‌رسان بله و روبیکا:</span>
+                <span id="slider-bale-val" class="font-bold text-emerald-400 font-mono text-sm">۴۵٪</span>
+              </div>
+              <input type="range" id="slider-bale" min="0" max="80" step="5" value="45" oninput="calculateROI()" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400">
+              <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                <span>۰٪ (بدون پیام‌رسان)</span>
+                <span>۴۰٪ (میانگین بازار)</span>
+                <span>۸۰٪ (حداکثر سهم)</span>
+              </div>
+            </div>
+
+            <!-- Slider 3: Voice OTP Fallback Share -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-center text-xs">
+                <span class="text-slate-300 font-medium">سهم فال‌بک صوتی (تماس آوانک برای بلک‌لیست):</span>
+                <span id="slider-voice-val" class="font-bold text-purple-400 font-mono text-sm">۵٪</span>
+              </div>
+              <input type="range" id="slider-voice" min="0" max="15" step="1" value="5" oninput="calculateROI()" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-purple-400">
+              <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                <span>۰٪</span>
+                <span>۵٪ (بلک‌لیست واقعی)</span>
+                <span>۱۵٪</span>
+              </div>
+            </div>
+
+            <!-- Tariff Assumptions info box -->
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] text-slate-400 space-y-1">
+              <div class="font-bold text-slate-300 mb-1">تعرفه‌های مبنا در شبیه‌ساز (آذر ۱۴۰۵):</div>
+              <div class="flex justify-between"><span>تعرفه پیامک مخابراتی (SMS):</span> <span class="text-slate-200">۱۶۵ تومان</span></div>
+              <div class="flex justify-between"><span>تعرفه بات بله و روبیکا:</span> <span class="text-emerald-400">۱۵ تومان</span></div>
+              <div class="flex justify-between"><span>تعرفه تماس صوتی خودکار:</span> <span class="text-purple-400">۱۳۰ تومان</span></div>
+            </div>
+
+          </div>
+
+          <!-- Simulator Results (Right Column) -->
+          <div class="glass p-6 rounded-2xl lg:col-span-6 flex flex-col justify-between space-y-6">
+            <div>
+              <h3 class="text-sm font-bold text-white mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-coins text-emerald-400"></i>
+                <span>خروجی مالی ماهانه و سود خالص حاصل از تحول:</span>
+              </h3>
+
+              <div class="space-y-4">
+                
+                <!-- Cost Traditional -->
+                <div class="p-4 rounded-xl bg-rose-950/20 border border-rose-800/30 flex justify-between items-center">
+                  <div>
+                    <div class="text-xs text-rose-300 font-medium">هزینه به روش سنتی (SMS خالص):</div>
+                    <div class="text-[10px] text-slate-400">با اتلاف سرمایه در بلک‌لیست</div>
+                  </div>
+                  <div class="text-right">
+                    <div id="cost-traditional" class="text-lg font-black text-rose-400 font-mono">۱۶۵,۰۰۰,۰۰۰</div>
+                    <div class="text-[10px] text-slate-400">تومان در ماه</div>
+                  </div>
+                </div>
+
+                <!-- Cost Hybrid Target -->
+                <div class="p-4 rounded-xl bg-emerald-950/20 border border-emerald-800/30 flex justify-between items-center">
+                  <div>
+                    <div class="text-xs text-emerald-300 font-medium">هزینه به شیوه نوین هیبرید فرستا:</div>
+                    <div class="text-[10px] text-slate-400">بله + پیامک + رمز صوتی</div>
+                  </div>
+                  <div class="text-right">
+                    <div id="cost-hybrid" class="text-lg font-black text-emerald-400 font-mono">۸۷,۷۵۰,۰۰۰</div>
+                    <div class="text-[10px] text-slate-400">تومان در ماه</div>
+                  </div>
+                </div>
+
+                <!-- Total Savings -->
+                <div class="p-4 rounded-xl bg-blue-950/30 border border-blue-500/40 flex justify-between items-center">
+                  <div>
+                    <div class="text-xs text-blue-300 font-bold">صرفه‌جویی ماهانه مشتری (ارزش رقابتی):</div>
+                    <div class="text-[10px] text-slate-400">کاهش مستقیم فاکتور مشتری</div>
+                  </div>
+                  <div class="text-right">
+                    <div id="cost-savings" class="text-xl font-black text-blue-400 font-mono">۷۷,۲۵۰,۰۰۰</div>
+                    <div class="text-[10px] text-slate-400">تومان ذخیره خالص</div>
+                  </div>
+                </div>
+
+                <!-- Margin Expansion -->
+                <div class="p-4 rounded-xl bg-purple-950/30 border border-purple-500/40 flex justify-between items-center">
+                  <div>
+                    <div class="text-xs text-purple-300 font-bold">افزایش سود ناخالص شرکت فرستا:</div>
+                    <div class="text-[10px] text-slate-400">سود ۱۰ برابری روی ترافیک بله</div>
+                  </div>
+                  <div class="text-right">
+                    <div id="persiafava-profit" class="text-xl font-black text-purple-300 font-mono">+۱۸,۰۰۰,۰۰۰</div>
+                    <div class="text-[10px] text-slate-400">تومان سود ماهانه جدید</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="text-[11px] text-slate-400 text-center border-t border-slate-800/80 pt-3">
+              💡 با پیاده‌سازی این معماری، فرستا می‌تواند بدون افت درآمد، تعرفه رقابتی‌تری نسبت به مگفا و SMS.ir به دیجی‌کالا و اسنپ پیشنهاد دهد.
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 6: HANDOVER & TRANSITION PLAN (ARIYA SARRAFZADEH) -->
+      <!-- ===================================================================== -->
+      <section id="sec-handover" class="space-y-6 hidden">
+        
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center text-sm">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </span>
+              <span>برنامه جامع تحویل مسئولیت و چک‌لیست خروج آریا صراف‌زاده (Handover Protocol)</span>
+            </h2>
+            <p class="text-xs md:text-sm text-slate-400 mt-1">
+              مستندسازی دارایی‌های فنی، واگذاری کلیدها، اعتبارسنجی وب‌سرویس و نقشه ۳۰-۶۰-۹۰ روزه برای رهبر فنی جایگزین
+            </p>
+          </div>
+
+          <!-- Progress summary -->
+          <div class="flex items-center gap-3 bg-slate-900/90 px-4 py-2 rounded-xl border border-slate-800">
+            <span class="text-xs text-slate-400">پیشرفت تحویل:</span>
+            <div class="w-28 h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="handover-bar" class="h-full bg-emerald-400 transition-all duration-500" style="width: 88%;"></div>
+            </div>
+            <span id="handover-stat-text" class="text-xs font-bold text-emerald-400">۱۴ / ۱۶</span>
+          </div>
+        </div>
+
+        <!-- 4 Handover Pillars Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Pillar 1: Technical Assets & Docs -->
+          <div class="glass-card p-5 rounded-2xl space-y-4">
+            <div class="flex items-center gap-2.5 pb-2 border-b border-slate-800">
+              <i class="fa-solid fa-book-bookmark text-blue-400 text-base"></i>
+              <h3 class="text-sm font-bold text-white">۱. مستندات مهندسی و دارایی‌های نرم‌افزاری</h3>
+            </div>
+            <div class="space-y-2.5 text-xs text-slate-300">
+              
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" checked onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>مستندات ۲۷ مسیر پنل کاربری فرستا:</strong>
+                  <span class="block text-slate-400 text-[11px]">فایل جامع Feresta_SMS_Panel_User_Manual_FA.md به همراه خروجی HTML و PDF</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" checked onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>کتابچه مرجع وب‌سرویس پیام کوتاه:</strong>
+                  <span class="block text-slate-400 text-[11px]">فایل Master_SMS_Webservice_Docs_FA.html شامل متدهای ESB و Legacy</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" checked onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>کلکسیون رسمی Postman با تست خودکار:</strong>
+                  <span class="block text-slate-400 text-[11px]">فایل PersiaFava_SMS_Gateway.postman_collection.json با تست‌های CI/CD Newman</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" checked onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>ممیزی OpenAPI 3.1 با قوانین Spectral:</strong>
+                  <span class="block text-slate-400 text-[11px]">تنظیمات .spectral.yaml و رفع تمام خطاهای lint در تعاریف درخواست/پاسخ</span>
+                </div>
+              </label>
+
+            </div>
+          </div>
+
+          <!-- Pillar 2: Infrastructure & Security -->
+          <div class="glass-card p-5 rounded-2xl space-y-4">
+            <div class="flex items-center gap-2.5 pb-2 border-b border-slate-800">
+              <i class="fa-solid fa-key text-amber-400 text-base"></i>
+              <h3 class="text-sm font-bold text-white">۲. زیرساخت‌ها، دسترسی‌ها و کلیدهای امنیتی</h3>
+            </div>
+            <div class="space-y-2.5 text-xs text-slate-300">
+              
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" checked onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>واگذاری دسترسی‌های Git و مخازن کد:</strong>
+                  <span class="block text-slate-400 text-[11px]">انتقال مالکیت Owner در ریپازیتوری‌های پروژه به مدیر فنی جدید</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" checked onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>مشخصات سشن‌های SMPP و آدرس‌های IP مجاز:</strong>
+                  <span class="block text-slate-400 text-[11px]">IP وایت‌لیست شده در مگفا، آتیه و ایرانسل + اطلاعات bind</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" checked onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>پاکسازی اطلاعات محرمانه از گیت (Zero Hardcoding):</strong>
+                  <span class="block text-slate-400 text-[11px]">اطمینان از بارگذاری تمام کلیدها از متغیرهای محیطی .env و secret manager</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" checked onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>دستورالعمل بازیابی بحران (Disaster Recovery Runbook):</strong>
+                  <span class="block text-slate-400 text-[11px]">روش ری‌استارت سشن‌ها و سوییچ خطوط در هنگام قطعی همراه اول یا مگفا</span>
+                </div>
+              </label>
+
+            </div>
+          </div>
+
+          <!-- Pillar 3: External Relations & Operators -->
+          <div class="glass-card p-5 rounded-2xl space-y-4">
+            <div class="flex items-center gap-2.5 pb-2 border-b border-slate-800">
+              <i class="fa-solid fa-handshake text-emerald-400 text-base"></i>
+              <h3 class="text-sm font-bold text-white">۳. ارتباطات اپراتوری و طرف‌های قرارداد</h3>
+            </div>
+            <div class="space-y-2.5 text-xs text-slate-300">
+              
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" checked onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>کانکت‌های مستقیم فنی در مگفا (۳۰۰۰):</strong>
+                  <span class="block text-slate-400 text-[11px]">معرفی شماره تماس مستقیم تیم NOC و پشتیبانی فنی سرشماره‌های ۳۰۰۰</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" checked onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>کانکت‌های فنی آتیه داده‌پرداز (۲۰۰۰):</strong>
+                  <span class="block text-slate-400 text-[11px]">اکانت منیجر فرستا و مسئول پیگیری خطاهای لایه SMPP</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" checked onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>تفاهم‌نامه فنی بات پیام‌رسان بله و روبیکا:</strong>
+                  <span class="block text-slate-400 text-[11px]">مستندات API بات شرکتی بله جهت دریافت توکن و وب‌هوک</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" checked onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>درگاه تماس صوتی آوانک / آموت:</strong>
+                  <span class="block text-slate-400 text-[11px]">مشخصات اتصال تست وب‌سرویس تماس صوتی OTP</span>
+                </div>
+              </label>
+
+            </div>
+          </div>
+
+          <!-- Pillar 4: Succession 30-60-90 Days Plan -->
+          <div class="glass-card p-5 rounded-2xl space-y-4">
+            <div class="flex items-center gap-2.5 pb-2 border-b border-slate-800">
+              <i class="fa-solid fa-stairs text-purple-400 text-base"></i>
+              <h3 class="text-sm font-bold text-white">۴. نقشه راه ۳۰-۶۰-۹۰ روزه برای رهبر فنی جایگزین</h3>
+            </div>
+            <div class="space-y-2.5 text-xs text-slate-300">
+              
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" checked onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>۳۰ روز اول: استقرار پایلوت بله و خطوط ۳ گانه:</strong>
+                  <span class="block text-slate-400 text-[11px]">راه‌اندازی ارسال بله برای ۱۰ مشتری منتخب و تست تاخیر</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" checked onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>۶۰ روز دوم: ارائه نانو-لندینگ‌ساز در پنل:</strong>
+                  <span class="block text-slate-400 text-[11px]">فعال‌سازی تب صفحات اختصاصی و شورت‌لینک‌های ردیاب کلیک</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" id="check-target-90" onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>۹۰ روز سوم: اتصال Voice OTP و پلن سازمانی:</strong>
+                  <span class="block text-slate-400 text-[11px]">فال‌بک تضمینی صوتی و عرضه امکان هم‌تیمی‌ها (Sub-Accounts)</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-800/40 cursor-pointer">
+                <input type="checkbox" id="check-target-signoff" onchange="updateHandoverProgress()" class="mt-0.5 rounded border-slate-700 text-blue-600 focus:ring-0">
+                <div>
+                  <strong>جلسه پایانی تحویل رسمی با هیئت مدیره:</strong>
+                  <span class="block text-slate-400 text-[11px]">امضای صورت‌جلسه رسمی تحویل و خروج رسمی آریا صراف‌زاده</span>
+                </div>
+              </label>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Official Sign-off Card -->
+        <div class="glass p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div class="space-y-1 text-center md:text-right">
+            <h4 class="text-sm font-bold text-white">تأییدیه رسمی تحویل پروژه و مستندات معماری</h4>
+            <p class="text-xs text-slate-400">
+              این سند و کلیه مستندات پیوست، چارچوب کامل تحول مهندسی سامانه فرستا به پلتفرم همه‌کاناله را تضمین می‌نمایند.
+            </p>
+          </div>
+          
+          <div class="flex items-center gap-4 text-xs">
+            <div class="text-center p-3 rounded-xl bg-slate-900/80 border border-slate-800 min-w-[140px]">
+              <div class="text-[10px] text-slate-400">معمار سیستم و تحویل‌دهنده:</div>
+              <div class="font-bold text-white mt-1">آریا صراف‌زاده</div>
+              <div class="text-[10px] text-emerald-400 mt-0.5">امضا شده ✓</div>
+            </div>
+
+            <div class="text-center p-3 rounded-xl bg-slate-900/80 border border-slate-800 min-w-[140px]">
+              <div class="text-[10px] text-slate-400">تیم تحویل‌گیرنده / مدیریت:</div>
+              <div class="font-bold text-white mt-1">شرکت پرشیا فاوا</div>
+              <div class="text-[10px] text-blue-400 mt-0.5">در حال ممیزی نهایی</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT LOGIC & INTERACTIVE SUITE -->
+  <!-- ========================================================================= -->
+  <script>
+    // -------------------------------------------------------------
+    // Tab Switching Logic
+    // -------------------------------------------------------------
+    const allTabs = ['landscape', 'architecture', 'roadmap', 'squads', 'kpi', 'handover'];
+    
+    function switchTab(tabId) {
+      allTabs.forEach(t => {
+        const sec = document.getElementById('sec-' + t);
+        const btn = document.getElementById('tab-btn-' + t);
+        if (sec) sec.classList.add('hidden');
+        if (btn) {
+          btn.classList.remove('bg-blue-600/20', 'text-blue-400', 'border', 'border-blue-500/30');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      const targetSec = document.getElementById('sec-' + tabId);
+      const targetBtn = document.getElementById('tab-btn-' + tabId);
+      if (targetSec) targetSec.classList.remove('hidden');
+      if (targetBtn) {
+        targetBtn.classList.remove('text-slate-400');
+        targetBtn.classList.add('bg-blue-600/20', 'text-blue-400', 'border', 'border-blue-500/30');
+      }
+
+      // Re-trigger radar chart resize if tab is landscape
+      if (tabId === 'landscape' && window.competitorChartInstance) {
+        window.competitorChartInstance.resize();
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Presentation Mode Toggle
+    // -------------------------------------------------------------
+    function togglePresentationMode() {
+      const sidebar = document.getElementById('main-sidebar');
+      const presBtn = document.getElementById('pres-btn');
+      if (sidebar.classList.contains('hidden')) {
+        sidebar.classList.remove('hidden');
+        presBtn.classList.remove('bg-blue-600', 'text-white');
+      } else {
+        sidebar.classList.add('hidden');
+        presBtn.classList.add('bg-blue-600', 'text-white');
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Global Search Filter
+    // -------------------------------------------------------------
+    function handleGlobalSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        // Show all rows
+        document.querySelectorAll('.comp-row').forEach(r => r.style.display = '');
+        return;
+      }
+      document.querySelectorAll('.comp-row').forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+      });
+    }
+
+    // -------------------------------------------------------------
+    // Competitor Category Filtering
+    // -------------------------------------------------------------
+    function filterCompetitors(cat) {
+      document.querySelectorAll('.comp-filter-btn').forEach(b => {
+        b.classList.remove('bg-blue-600', 'text-white');
+        b.classList.add('text-slate-400');
+      });
+      event.target.classList.remove('text-slate-400');
+      event.target.classList.add('bg-blue-600', 'text-white');
+
+      const rows = document.querySelectorAll('.comp-row');
+      rows.forEach(r => {
+        if (cat === 'all') {
+          r.style.display = '';
+        } else {
+          r.style.display = r.getAttribute('data-category').includes(cat) ? '' : 'none';
+        }
+      });
+    }
+
+    // -------------------------------------------------------------
+    // Live Routing Packet Simulator
+    // -------------------------------------------------------------
+    let isSimulating = false;
+    function simulateLiveRouting() {
+      if (isSimulating) return;
+      isSimulating = true;
+      
+      // Ensure we are on architecture tab
+      switchTab('architecture');
+      switchDiagram('waterfall');
+
+      const log = document.getElementById('sim-log-text');
+      const ts = document.getElementById('sim-timestamp');
+      const statusM = document.getElementById('status-messenger');
+      const statusS = document.getElementById('status-sms');
+      const statusV = document.getElementById('status-voice');
+
+      const nodeTrig = document.getElementById('node-trigger');
+      const nodeMess = document.getElementById('node-messenger');
+      const nodeSms = document.getElementById('node-sms');
+      const nodeVoice = document.getElementById('node-voice');
+
+      // Reset styles
+      [nodeTrig, nodeMess, nodeSms, nodeVoice].forEach(n => n.classList.remove('glow-blue', 'glow-emerald', 'glow-amber'));
+
+      ts.innerText = new Date().toLocaleTimeString('fa-IR');
+      log.innerHTML = `<span class="text-blue-400">[t=0.0s]</span> دریافت پیام OTP: ارسال کد 84920 به 09121111111...`;
+      nodeTrig.classList.add('glow-blue');
+
+      // Step 1: Check Bale
+      setTimeout(() => {
+        log.innerHTML += `<br><span class="text-emerald-400">[t=0.4s]</span> روتر آبشاری: تلاش برای ارسال در بات «بله» (هزینه: ۱۵ تومان)...`;
+        nodeTrig.classList.remove('glow-blue');
+        nodeMess.classList.add('glow-emerald');
+        statusM.innerText = 'ارسال شد - در انتظار خواندن...';
+        statusM.className = 'inline-block mt-2 text-[9px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold';
+      }, 900);
+
+      // Step 2: Simulate Timeout on Bale -> Fallback to SMS
+      setTimeout(() => {
+        log.innerHTML += `<br><span class="text-amber-400">[t=1.8s]</span> وضعیت بله: کاربر سین نکرد (تایم‌اوت). سوییچ فوری به درگاه SMS همراه اول...`;
+        nodeMess.classList.remove('glow-emerald');
+        nodeSms.classList.add('glow-amber');
+        statusM.innerText = 'تایم‌اوت (خوانده نشد)';
+        statusM.className = 'inline-block mt-2 text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-500';
+        statusS.innerText = 'در حال ارسال SMS...';
+        statusS.className = 'inline-block mt-2 text-[9px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold';
+      }, 2200);
+
+      // Step 3: Simulate Blacklist Check -> Fallback to Voice
+      setTimeout(() => {
+        log.innerHTML += `<br><span class="text-rose-400">[t=2.6s]</span> نتیجه استعلام SMS: شماره در لیست سیاه پیامک تبلیغاتی (Blacklist #21)! سوییچ به تماس صوتی آوانک...`;
+        nodeSms.classList.remove('glow-amber');
+        nodeVoice.classList.add('glow-blue');
+        statusS.innerText = 'بلک‌لیست (مسدود)';
+        statusS.className = 'inline-block mt-2 text-[9px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300';
+        statusV.innerText = 'برقراری تماس صوتی گویا...';
+        statusV.className = 'inline-block mt-2 text-[9px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold';
+      }, 3600);
+
+      // Step 4: Voice Call Delivered!
+      setTimeout(() => {
+        log.innerHTML += `<br><span class="text-emerald-400 font-bold">[t=3.4s]</span> تماس صوتی موفق! کد 84920 قرائت شد. نرخ تحویل ۱۰۰٪ تضمین گردید.`;
+        statusV.innerText = 'تحویل موفقیت‌آمیز ✓';
+        statusV.className = 'inline-block mt-2 text-[9px] px-2 py-0.5 rounded bg-emerald-500 text-slate-950 font-black';
+        isSimulating = false;
+      }, 4800);
+    }
+
+    // -------------------------------------------------------------
+    // Diagram Switcher
+    // -------------------------------------------------------------
+    function switchDiagram(type) {
+      ['waterfall', 'cdp', 'smpp'].forEach(d => {
+        const view = document.getElementById('diagram-view-' + d);
+        const btn = document.getElementById('diag-btn-' + d);
+        if (view) view.classList.add('hidden');
+        if (btn) {
+          btn.classList.remove('bg-emerald-600', 'text-white');
+          btn.classList.add('text-slate-400');
+        }
+      });
+      const curView = document.getElementById('diagram-view-' + type);
+      const curBtn = document.getElementById('diag-btn-' + type);
+      if (curView) curView.classList.remove('hidden');
+      if (curBtn) {
+        curBtn.classList.remove('text-slate-400');
+        curBtn.classList.add('bg-emerald-600', 'text-white');
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Roadmap Filter
+    // -------------------------------------------------------------
+    function filterRoadmap() {
+      const squad = document.getElementById('roadmap-squad-filter').value;
+      const priority = document.getElementById('roadmap-priority-filter').value;
+
+      document.querySelectorAll('.roadmap-card').forEach(card => {
+        const cardSquad = card.getAttribute('data-squad');
+        const cardPri = card.getAttribute('data-priority');
+
+        const squadMatch = (squad === 'all' || cardSquad.includes(squad));
+        const priMatch = (priority === 'all' || cardPri === priority);
+
+        card.style.display = (squadMatch && priMatch) ? '' : 'none';
+      });
+    }
+
+    // -------------------------------------------------------------
+    // Sticky Note Addition Prompt
+    // -------------------------------------------------------------
+    function addStickyNotePrompt() {
+      const title = prompt('عنوان یادداشت معماری را وارد کنید:');
+      if (!title) return;
+      const desc = prompt('توضیح کوتاه یا راهکار را وارد کنید:');
+      if (!desc) return;
+
+      const board = document.getElementById('sticky-board');
+      const newCard = document.createElement('div');
+      newCard.className = 'p-4 rounded-xl bg-blue-950/30 border border-blue-600/40 space-y-2 relative group';
+      newCard.innerHTML = `
+        <div class="flex justify-between items-start">
+          <span class="text-[10px] font-bold text-blue-400 uppercase">یادداشت فنی جدید</span>
+          <span class="text-xs text-slate-500"><i class="fa-solid fa-thumbtack text-blue-400"></i></span>
+        </div>
+        <h4 class="text-xs font-bold text-white">${title}</h4>
+        <p class="text-[11px] text-slate-300 leading-relaxed">${desc}</p>
+      `;
+      board.prepend(newCard);
+    }
+
+    // -------------------------------------------------------------
+    // Financial ROI Calculator
+    // -------------------------------------------------------------
+    function calculateROI() {
+      const vol = parseInt(document.getElementById('slider-volume').value);
+      const balePercent = parseInt(document.getElementById('slider-bale').value);
+      const voicePercent = parseInt(document.getElementById('slider-voice').value);
+
+      // Update labels
+      document.getElementById('slider-vol-val').innerText = vol.toLocaleString('fa-IR') + ' پیام';
+      document.getElementById('slider-bale-val').innerText = balePercent + '٪';
+      document.getElementById('slider-voice-val').innerText = voicePercent + '٪';
+
+      const smsPercent = Math.max(0, 100 - balePercent - voicePercent);
+
+      const costSMSPerMsg = 165;
+      const costBalePerMsg = 15;
+      const costVoicePerMsg = 130;
+
+      // Traditional: 100% SMS
+      const totalTraditional = vol * costSMSPerMsg;
+
+      // Hybrid: (Bale * 15) + (SMS * 165) + (Voice * 130)
+      const baleCount = vol * (balePercent / 100);
+      const voiceCount = vol * (voicePercent / 100);
+      const smsCount = vol * (smsPercent / 100);
+
+      const totalHybrid = (baleCount * costBalePerMsg) + (smsCount * costSMSPerMsg) + (voiceCount * costVoicePerMsg);
+      const totalSavings = totalTraditional - totalHybrid;
+
+      // Company profit: On traditional SMS, margin is ~5 Toman. On Bale, margin is ~45 Toman.
+      const traditionalMargin = vol * 5;
+      const hybridMargin = (baleCount * 45) + (smsCount * 7) + (voiceCount * 25);
+      const profitDelta = hybridMargin - traditionalMargin;
+
+      document.getElementById('cost-traditional').innerText = Math.round(totalTraditional).toLocaleString('fa-IR');
+      document.getElementById('cost-hybrid').innerText = Math.round(totalHybrid).toLocaleString('fa-IR');
+      document.getElementById('cost-savings').innerText = Math.round(totalSavings).toLocaleString('fa-IR');
+      document.getElementById('persiafava-profit').innerText = '+' + Math.round(profitDelta).toLocaleString('fa-IR');
+    }
+
+    // -------------------------------------------------------------
+    // Handover Progress Tracker
+    // -------------------------------------------------------------
+    function updateHandoverProgress() {
+      const checkboxes = document.querySelectorAll('#sec-handover input[type="checkbox"]');
+      let checkedCount = 0;
+      checkboxes.forEach(cb => {
+        if (cb.checked) checkedCount++;
+      });
+      const total = checkboxes.length;
+      const percent = Math.round((checkedCount / total) * 100);
+
+      document.getElementById('handover-stat-text').innerText = checkedCount + ' / ' + total;
+      document.getElementById('handover-badge').innerText = checkedCount + ' / ' + total;
+      document.getElementById('handover-bar').style.width = percent + '%';
+      document.getElementById('handover-percentage').innerText = percent + '٪';
+    }
+
+    // -------------------------------------------------------------
+    // Chart.js Radar Chart Initialization
+    // -------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      calculateROI();
+      updateHandoverProgress();
+
+      const ctx = document.getElementById('competitorRadarChart');
+      if (ctx) {
+        window.competitorChartInstance = new Chart(ctx, {
+          type: 'radar',
+          data: {
+            labels: [
+              'همه‌کاناله (Omnichannel)',
+              'پلتفرم داده (CDP)',
+              'تجربه توسعه‌دهنده (DevEx)',
+              'سازمانی و دسترسی (RBAC)',
+              'قابلیت اطمینان و SLA',
+              'سهولت و سرعت آنبوردینگ'
+            ],
+            datasets: [
+              {
+                label: 'فرستا (معماری هدف)',
+                data: [95, 88, 92, 90, 98, 96],
+                borderColor: '#10b981',
+                backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                borderWidth: 2,
+                pointBackgroundColor: '#10b981'
+              },
+              {
+                label: 'مدیانا (Mediana)',
+                data: [92, 85, 80, 88, 90, 85],
+                borderColor: '#8b5cf6',
+                backgroundColor: 'rgba(139, 92, 246, 0.15)',
+                borderWidth: 2,
+                pointBackgroundColor: '#8b5cf6'
+              },
+              {
+                label: 'اسمارتک (inTrack)',
+                data: [65, 96, 75, 92, 92, 60],
+                borderColor: '#3b82f6',
+                backgroundColor: 'rgba(59, 130, 246, 0.15)',
+                borderWidth: 2,
+                pointBackgroundColor: '#3b82f6'
+              },
+              {
+                label: 'فرستا (وضعیت فعلی)',
+                data: [20, 15, 45, 10, 60, 30],
+                borderColor: '#f43f5e',
+                backgroundColor: 'rgba(244, 63, 94, 0.15)',
+                borderWidth: 2,
+                pointBackgroundColor: '#f43f5e'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              r: {
+                angleLines: { color: 'rgba(255, 255, 255, 0.08)' },
+                grid: { color: 'rgba(255, 255, 255, 0.08)' },
+                pointLabels: {
+                  color: '#94a3b8',
+                  font: { family: 'Vazirmatn', size: 10 }
+                },
+                ticks: {
+                  backdropColor: 'transparent',
+                  color: '#64748b',
+                  stepSize: 20
+                },
+                suggestedMin: 0,
+                suggestedMax: 100
+              }
+            },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  color: '#cbd5e1',
+                  font: { family: 'Vazirmatn', size: 11 },
+                  boxWidth: 12
+                }
+              }
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

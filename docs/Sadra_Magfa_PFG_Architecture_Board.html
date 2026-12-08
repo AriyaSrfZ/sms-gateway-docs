@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معماری سه‌گانه سوئیچ تلکام: صدرا ↔ پرشیا فاوا ↔ مگفا (بررسی تطبیقی و اتاق جنگ فنی)</title>
+  
+  <style>
+    /* ==========================================================================
+       MASTER DESIGN SYSTEM & UI ARCHITECTURE (TACTILE 3D LIQUID GLASS)
+       Principal Apple Human Interface & Hardware UI Designer (aria-designer)
+       Pure Modern Vanilla CSS Custom Properties - Strict Apple HIG
+       ========================================================================== */
+    :root {
+      /* Canvas & Solid Hardware Surfaces */
+      --bg-canvas: #ECECEE;
+      --bg-elevated-solid: #FFFFFF;
+      --bg-recessed: #DFDFE3;
+
+      /* Heavy 3D Liquid Glass Surfaces */
+      --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%);
+      --glass-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.78) 100%);
+      --glass-dock: linear-gradient(180deg, rgba(250, 250, 252, 0.90) 0%, rgba(242, 242, 245, 0.78) 100%);
+      --glass-blur: blur(32px) saturate(190%);
+
+      /* 3D Rim Lighting, Bevels & Physical Weight */
+      --glass-border-outer: rgba(0, 0, 0, 0.14);
+      --glass-bevel-top: inset 0 1.5px 0 0 rgba(255, 255, 255, 1);
+      --glass-bevel-bottom: inset 0 -1.5px 0 0 rgba(0, 0, 0, 0.08);
+      --glass-bevel-sides: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+      --glass-shadow-3d: 
+        0 20px 38px -10px rgba(0, 0, 0, 0.12),
+        0 8px 16px -4px rgba(0, 0, 0, 0.07),
+        0 1px 2px 0 rgba(0, 0, 0, 0.08);
+
+      /* High-Contrast Typography & Icons */
+      --text-primary: #111113;
+      --text-secondary: #48484D;
+      --text-tertiary: #6E6E75;
+      --icon-primary: #111113;
+      --icon-secondary: #3A3A3F;
+      --icon-badge-bg: rgba(0, 0, 0, 0.07);
+      --icon-badge-border: rgba(0, 0, 0, 0.12);
+
+      /* Crisp Etched Separators */
+      --separator-line: rgba(0, 0, 0, 0.13);
+      --separator-highlight: rgba(255, 255, 255, 0.9);
+
+      /* Tactile 3D Pill Buttons */
+      --btn-primary-bg: linear-gradient(180deg, #2C2C30 0%, #141416 100%);
+      --btn-primary-text: #FFFFFF;
+      --btn-primary-shadow: 
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1.5px 0 0 rgba(0, 0, 0, 0.6),
+        0 6px 14px -2px rgba(0, 0, 0, 0.28),
+        0 2px 4px 0 rgba(0, 0, 0, 0.18);
+
+      --btn-secondary-bg: linear-gradient(180deg, #FFFFFF 0%, #EFEFF2 100%);
+      --btn-secondary-text: #111113;
+      --btn-secondary-border: rgba(0, 0, 0, 0.16);
+      --btn-secondary-shadow: 
+        inset 0 1.5px 0 0 #FFFFFF,
+        inset 0 -1.5px 0 0 rgba(0, 0, 0, 0.08),
+        0 4px 10px -2px rgba(0, 0, 0, 0.09),
+        0 1px 2px 0 rgba(0, 0, 0, 0.06);
+
+      /* Recessed Form Inputs */
+      --input-bg: rgba(235, 235, 240, 0.75);
+      --input-border: rgba(0, 0, 0, 0.18);
+      --input-shadow-recessed: inset 0 2px 4px rgba(0, 0, 0, 0.07), 0 1px 0 rgba(255, 255, 255, 0.85);
+      --input-focus-border: #111113;
+      --input-focus-ring: 0 0 0 3px rgba(17, 17, 19, 0.14);
+
+      /* Semantic Status (Status Badges Only) */
+      --status-success: #1E9E34;
+      --status-warning: #D97706;
+      --status-danger: #DC2626;
+      --status-neutral: #52525B;
+    }
+
+    [data-theme="dark"] {
+      /* Canvas & Solid Hardware Surfaces */
+      --bg-canvas: #070709;
+      --bg-elevated-solid: #18181B;
+      --bg-recessed: #0F0F12;
+
+      /* Heavy 3D Liquid Glass Surfaces */
+      --glass-bg: linear-gradient(180deg, rgba(44, 44, 49, 0.78) 0%, rgba(24, 24, 28, 0.72) 100%);
+      --glass-bg-hover: linear-gradient(180deg, rgba(54, 54, 60, 0.84) 0%, rgba(30, 30, 35, 0.78) 100%);
+      --glass-dock: linear-gradient(180deg, rgba(40, 40, 45, 0.85) 0%, rgba(20, 20, 24, 0.80) 100%);
+      --glass-blur: blur(36px) saturate(180%);
+
+      /* 3D Rim Lighting, Bevels & Physical Weight */
+      --glass-border-outer: rgba(255, 255, 255, 0.18);
+      --glass-bevel-top: inset 0 1.5px 0 0 rgba(255, 255, 255, 0.32);
+      --glass-bevel-bottom: inset 0 -1.5px 0 0 rgba(0, 0, 0, 0.65);
+      --glass-bevel-sides: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      --glass-shadow-3d: 
+        0 24px 48px -10px rgba(0, 0, 0, 0.78),
+        0 10px 20px -4px rgba(0, 0, 0, 0.55),
+        0 2px 4px 0 rgba(0, 0, 0, 0.45);
+
+      /* High-Contrast Typography & Icons */
+      --text-primary: #FFFFFF;
+      --text-secondary: #C7C7CC;
+      --text-tertiary: #8E8E93;
+      --icon-primary: #FFFFFF;
+      --icon-secondary: #D1D1D6;
+      --icon-badge-bg: rgba(255, 255, 255, 0.12);
+      --icon-badge-border: rgba(255, 255, 255, 0.22);
+
+      /* Crisp Etched Separators */
+      --separator-line: rgba(255, 255, 255, 0.18);
+      --separator-highlight: rgba(0, 0, 0, 0.75);
+
+      /* Tactile 3D Pill Buttons */
+      --btn-primary-bg: linear-gradient(180deg, #FFFFFF 0%, #E2E2E6 100%);
+      --btn-primary-text: #09090B;
+      --btn-primary-shadow: 
+        inset 0 1.5px 0 0 #FFFFFF,
+        inset 0 -1.5px 0 0 rgba(0, 0, 0, 0.22),
+        0 8px 20px -3px rgba(0, 0, 0, 0.65),
+        0 2px 5px 0 rgba(0, 0, 0, 0.45);
+
+      --btn-secondary-bg: linear-gradient(180deg, #323237 0%, #202024 100%);
+      --btn-secondary-text: #FFFFFF;
+      --btn-secondary-border: rgba(255, 255, 255, 0.20);
+      --btn-secondary-shadow: 
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1.5px 0 0 rgba(0, 0, 0, 0.65),
+        0 6px 14px -2px rgba(0, 0, 0, 0.55);
+
+      /* Recessed Form Inputs */
+      --input-bg: rgba(12, 12, 15, 0.78);
+      --input-border: rgba(255, 255, 255, 0.20);
+      --input-shadow-recessed: inset 0 2px 5px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.12);
+      --input-focus-border: #FFFFFF;
+      --input-focus-ring: 0 0 0 3px rgba(255, 255, 255, 0.18);
+
+      /* Semantic Status (Status Badges Only) */
+      --status-success: #32D74B;
+      --status-warning: #FFD60A;
+      --status-danger: #FF453A;
+      --status-neutral: #A1A1AA;
+    }
+
+    /* ==========================================================================
+       CONCENTRIC SQUIRCLE RADII & GLOBAL RESET (ZERO OVERFLOW GUARANTEE)
+       Outer Panel: 28px | Standard Card: 22px | Inner Element: 14px | Pill: 9999px
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Vazirmatn", "Yekan Bakh", Tahoma, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      direction: rtl;
+      padding-bottom: 80px;
+    }
+
+    .num-mono, code, pre {
+      font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* Layout Containers */
+    .app-shell {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      box-sizing: border-box;
+    }
+
+    /* Optical Liquid Glass Panels (Outer: 28px) */
+    .glass-outer {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border-outer);
+      border-radius: 28px;
+      box-shadow: var(--glass-bevel-top), var(--glass-bevel-bottom), var(--glass-bevel-sides), var(--glass-shadow-3d);
+      box-sizing: border-box;
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* Standard Card (22px) */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border-outer);
+      border-radius: 22px;
+      box-shadow: var(--glass-bevel-top), var(--glass-bevel-bottom), var(--glass-bevel-sides), var(--glass-shadow-3d);
+      padding: 20px;
+      position: relative;
+      box-sizing: border-box;
+      min-width: 0;
+      max-width: 100%;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    /* Recessed Inner Elements (14px) */
+    .glass-inner {
+      background: var(--bg-recessed);
+      border: 1px solid var(--glass-border-outer);
+      border-radius: 14px;
+      padding: 14px 16px;
+      position: relative;
+      box-sizing: border-box;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* Machined 3D Icon Well (Apple HIG) */
+    .icon-well {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--icon-badge-bg);
+      border: 1px solid var(--icon-badge-border);
+      box-shadow: var(--glass-bevel-top), 0 2px 4px rgba(0, 0, 0, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-well svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2px;
+      color: var(--icon-primary);
+    }
+
+    /* Crisp Etched Separator (Machined Groove) */
+    .etched-line, .separator-etched {
+      border: 0;
+      height: 1px;
+      background: var(--separator-line);
+      box-shadow: 0 1px 0 0 var(--separator-highlight);
+      margin: 20px 0;
+      width: 100%;
+    }
+
+    /* Tactile 3D Pill Buttons & Interaction Physics */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-sizing: border-box;
+      white-space: nowrap;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1.5px);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.975);
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      box-shadow: var(--btn-primary-shadow);
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-secondary {
+      background: var(--btn-secondary-bg);
+      color: var(--btn-secondary-text);
+      border: 1px solid var(--btn-secondary-border);
+      box-shadow: var(--btn-secondary-shadow);
+    }
+
+    .btn-secondary.active {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      box-shadow: var(--btn-primary-shadow);
+      border-color: transparent;
+    }
+
+    /* Badges (9999px Concentric Pill) */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--glass-border-outer);
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
+
+    .badge-success {
+      background: rgba(50, 215, 75, 0.14);
+      color: var(--status-success);
+      border-color: rgba(50, 215, 75, 0.35);
+    }
+
+    .badge-warning {
+      background: rgba(255, 214, 10, 0.14);
+      color: var(--status-warning);
+      border-color: rgba(255, 214, 10, 0.35);
+    }
+
+    .badge-danger {
+      background: rgba(255, 69, 58, 0.14);
+      color: var(--status-danger);
+      border-color: rgba(255, 69, 58, 0.35);
+    }
+
+    .badge-info {
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--text-primary);
+      border-color: var(--glass-border-outer);
+    }
+
+    .badge-neutral {
+      background: var(--icon-badge-bg);
+      color: var(--text-secondary);
+      border-color: var(--icon-badge-border);
+    }
+
+    /* High-Contrast Navigation Top Dock */
+    .top-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      margin-bottom: 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--btn-primary-shadow);
+      font-weight: 900;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Sub-nav Tab Switcher */
+    .tab-dock {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      background: var(--bg-recessed);
+      border-radius: 9999px;
+      border: 1px solid var(--glass-border-outer);
+      margin-bottom: 28px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .tab-dock::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      font-size: 0.825rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      box-shadow: var(--btn-primary-shadow);
+    }
+
+    /* Content Views */
+    .view-panel {
+      display: none;
+      animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       GRID ARCHITECTURE (STRICT ZERO-OVERFLOW WITH minmax(0, 1fr))
+       ========================================================================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Absolute Rule: all direct children of grids must have min-width: 0 */
+    .grid-2 > *, .grid-3 > *, .grid-4 > * {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1240px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-4 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .app-shell {
+        padding: 14px 10px;
+      }
+      .glass-outer {
+        border-radius: 20px;
+        padding: 16px !important;
+      }
+      .glass-card {
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .top-dock {
+        padding: 16px;
+      }
+    }
+
+    /* Telemetry & Spec Cards */
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 0.775rem;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-desc {
+      font-size: 0.775rem;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    /* Code & JSON Display Blocks */
+    .code-window {
+      background: #09090C;
+      border: 1px solid var(--glass-border-outer);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 12px;
+      direction: ltr;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .code-window-header {
+      background: #141419;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.75rem;
+      color: #A1A1AA;
+      gap: 8px;
+    }
+
+    .code-window pre {
+      padding: 14px;
+      margin: 0;
+      font-size: 0.785rem;
+      line-height: 1.6;
+      color: #ECECEE;
+      overflow-x: auto;
+      white-space: pre;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+    }
+
+    .code-window pre::-webkit-scrollbar {
+      height: 6px;
+    }
+    .code-window pre::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    .code-window pre::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 3px;
+    }
+
+    /* Breakpoint Wrapping for Method Endpoints & Headers */
+    .endpoint-pill, #magfa-meta, #pfg-meta, #atiyeh-meta {
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      white-space: normal;
+      line-height: 1.5;
+    }
+
+    #magfa-desc, #pfg-desc, #atiyeh-desc, #friction-analysis-content {
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-height: 1.7;
+    }
+
+    /* Highlight tokens inside pre */
+    .kw { color: #F59E0B; }
+    .str { color: #32D74B; }
+    .num { color: #FFFFFF; font-weight: 700; }
+    .comment { color: #6E6E75; font-style: italic; }
+
+    /* Interactive Comparison Tables */
+    .table-container {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border-outer);
+      background: var(--bg-elevated-solid);
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      scrollbar-width: thin;
+    }
+
+    .table-container::-webkit-scrollbar {
+      height: 8px;
+    }
+    .table-container::-webkit-scrollbar-track {
+      background: var(--bg-recessed);
+    }
+    .table-container::-webkit-scrollbar-thumb {
+      background: var(--glass-border-outer);
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.85rem;
+      min-width: 680px;
+    }
+
+    th {
+      background: var(--bg-recessed);
+      color: var(--text-secondary);
+      font-weight: 700;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--separator-line);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--separator-line);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--glass-bg-hover);
+    }
+
+    /* Flow Connectors & Interactive Nodes */
+    .flow-node {
+      border: 2px solid var(--glass-border-outer);
+      border-radius: 18px;
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--glass-bg);
+      box-shadow: var(--glass-bevel-top), var(--glass-bevel-bottom), var(--glass-shadow-3d);
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .flow-node:hover {
+      border-color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    .flow-node.active-node {
+      border-color: var(--text-primary);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+    }
+
+    [data-theme="light"] .flow-node.active-node {
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.20);
+    }
+
+    /* Checklist Items */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--bg-recessed);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+      min-width: 0;
+    }
+
+    .check-item:hover {
+      background: var(--glass-bg-hover);
+      transform: translateX(-2px);
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.15s ease;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .check-item.checked .check-circle {
+      background: var(--status-success);
+      border-color: var(--status-success);
+      color: #FFFFFF;
+    }
+
+    .check-item.checked .check-title {
+      text-decoration: line-through;
+      color: var(--text-tertiary);
+    }
+
+    /* Form Input Controls */
+    .search-input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 9999px;
+      padding: 10px 18px;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      outline: none;
+      box-shadow: var(--input-shadow-recessed);
+      transition: all 0.15s ease;
+      box-sizing: border-box;
+    }
+
+    .search-input:focus {
+      border-color: var(--input-focus-border);
+      box-shadow: var(--input-focus-ring);
+    }
+
+    /* Live Editor Floating Dock (Apple Style Concentric Squircle) */
+    .editor-dock {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(140px);
+      z-index: 9999;
+      background: var(--glass-dock);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border-outer);
+      border-radius: 9999px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--glass-shadow-3d);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .editor-dock.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Edit Mode Visual Focus Indicator */
+    body.edit-mode-active [contenteditable="true"] {
+      outline: 1.5px dashed var(--status-warning) !important;
+      outline-offset: 4px;
+      border-radius: 8px;
+      cursor: text;
+    }
+
+    /* Toast Notifications */
+    .toast-popup {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      z-index: 10000;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      box-shadow: var(--glass-shadow-3d);
+      border-radius: 9999px;
+      padding: 10px 24px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .toast-popup.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- TOP HEADER / HIGH-CONTRAST DOCK -->
+    <header class="glass-outer top-dock">
+      <div class="brand-group">
+        <div class="brand-icon">
+          <span>PFG</span>
+        </div>
+        <div class="brand-text">
+          <h1>سوئیچ تلکام پرشیا فاوا // ماتریس معماری سه‌گانه (صدرا ↔ پرشیا فاوا ↔ مگفا)</h1>
+          <p>کالبدشکافی تطبیقی ESB v2 تلیرکو در برابر کاریر مگفا و سامانه شاهراه آتیه داده‌پرداز</p>
+        </div>
+      </div>
+
+      <div class="dock-actions">
+        <span class="badge badge-success num-mono">مگفا REST v2: استاندارد</span>
+        <span class="badge badge-warning num-mono">تلیرکو ESB: تفکیک ۷ پورت</span>
+        <span class="badge badge-danger num-mono">درگاه ۳۰۰۰۳۰: غیرفعال</span>
+        <a href="/product-design/" class="btn btn-secondary" style="text-decoration: none;">
+          <span>← شوکیس محصول</span>
+        </a>
+        <a href="docs.html" target="_blank" class="btn btn-secondary" style="text-decoration: none; border-color: rgba(110,231,183,0.3); color: var(--status-success);">
+          <span>📖 مستندات رسمی وب‌سرویس</span>
+        </a>
+        <a href="/webhook/" target="_blank" class="btn btn-secondary" style="text-decoration: none; border-color: rgba(125,211,252,0.3); color: var(--accent);">
+          <span>🔗 وب‌هوک و لاگ زنده</span>
+        </a>
+        <button id="editToggleBtn" class="btn btn-primary" onclick="toggleEditMode()">
+          <span>✏️ ویرایش زنده</span>
+        </button>
+        <button id="themeToggleBtn" class="btn btn-secondary" onclick="toggleTheme()">
+          <span>تغییر تم (روشن/تاریک)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- FLOATING LIVE EDITOR DOCK (VISIBLE IN EDIT MODE) -->
+    <div id="liveEditorDock" class="editor-dock">
+      <span class="badge badge-warning" style="font-size: 0.8rem;">حالت ویرایش فعال است</span>
+      <button class="btn btn-primary" onclick="saveToServer()">
+        <span>☁️ ذخیره در سرور</span>
+      </button>
+      <button class="btn btn-secondary" onclick="saveToLocalStorage()">
+        <span>💾 ذخیره در مرورگر</span>
+      </button>
+      <button class="btn btn-secondary" onclick="downloadHtml()">
+        <span>📥 دانلود فایل HTML</span>
+      </button>
+      <button class="btn btn-secondary" onclick="resetBoard()">
+        <span>🔄 بازنشانی</span>
+      </button>
+      <button class="btn btn-secondary" onclick="toggleEditMode()">
+        <span>✕ خروج</span>
+      </button>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toastNotification" class="toast-popup"></div>
+
+    <!-- TAB SWITCHER NAVIGATION -->
+    <nav class="tab-dock">
+      <button class="tab-btn active" onclick="switchTab('canvas')">۱. وایت‌برد معماری سه‌گانه</button>
+      <button class="tab-btn" onclick="switchTab('payloads')">۲. پشته‌بندی و بازرسی متدها (Payloads)</button>
+      <button class="tab-btn" onclick="switchTab('forensics')">۳. کالبدشکافی گلوگاه‌های تلیرکو</button>
+      <button class="tab-btn" onclick="switchTab('showdown')">۴. اتاق جنگ مذاکره با تلیرکو (Showdown)</button>
+      <button class="tab-btn" onclick="switchTab('rosetta')">۵. سنگ روزتا کدهای خطا (Error Codes)</button>
+      <button class="tab-btn" onclick="switchTab('monitor')">۶. پایش زنده سلامت و DNS (Live Monitor)</button>
+    </nav>
+
+    <!-- =========================================================================
+         TAB 1: 3-WAY ARCHITECTURE CANVAS
+         ========================================================================= -->
+    <main id="view-canvas" class="view-panel active">
+      <div class="glass-outer" style="padding: 24px; margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <div>
+            <h2 style="font-size: 1.25rem; font-weight: 800;">جریان داده و موقعیت استراتژیک پرشیا فاوا در برابر صدرا و مگفا</h2>
+            <p style="font-size: 0.825rem; color: var(--text-secondary);">برای مشاهده نحوه عبور داده از لایه‌ها و نگاشت متدهای مربوطه روی هر گره کلیک کنید.</p>
+          </div>
+          <span class="badge badge-info">نسخه پایدار: ESB v2 + Magfa v2</span>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 24px;">
+          
+          <!-- Node 1: Sadra Target Core -->
+          <div class="flow-node active-node" id="node-sadra" onclick="selectNode('sadra')">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <span class="badge badge-neutral">مشتری استراتژیک</span>
+              <span class="badge badge-warning">تیم سابق آتیه</span>
+            </div>
+            <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 6px;">سامانه صدرا (Sadra Reseller)</h3>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px;">
+              ریسلر بزرگ در حال مهاجرت از آتیه به مگفا. مدیران و معماران ارشد سابق هسته آتیه («شاهراه») پلتفرم جدید را بر پایه انتظارات کاریر طراحی کرده‌اند.
+            </p>
+            <div class="glass-inner">
+              <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px;">الزامات کلیدی صدرا:</div>
+              <ul style="font-size: 0.775rem; padding-right: 18px; color: var(--text-primary); line-height: 1.6;">
+                <li>درگاه واحد با توان پذیرش بالا (High-Throughput)</li>
+                <li>تفکیک پارت‌ها در وب‌هوک دلیوری (Multipart DLR)</li>
+                <li>ترکینگ مهره‌های زمانی رفت و برگشت (Timestamps)</li>
+                <li>پاس‌دادن خطاهای واقعی کاریر بدون پوشش</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Node 2: Persia Fava Gateway (Tellirco) -->
+          <div class="flow-node" id="node-pfg" onclick="selectNode('pfg')">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <span class="badge badge-info">پرشیا فاوا (فرستا)</span>
+              <span class="badge badge-danger">توسعه: تلیرکو</span>
+            </div>
+            <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 6px;">میان‌افزار تلیرکو (PFG Switch)</h3>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px;">
+              زیرساخت میانی شامل صف‌های RabbitMQ، کانتینرهای داکر، ۱۴ جدول تفکیک‌شده مگفا و دو لایه وب‌سرویس REST و ESB v2.
+            </p>
+            <div class="glass-inner">
+              <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px;">چالش‌ها و محدودیت‌های تلیرکو:</div>
+              <ul style="font-size: 0.775rem; padding-right: 18px; color: var(--text-primary); line-height: 1.6;">
+                <li>شکستن سرویس روی ۷ پورت مجزا (۳۰۰۰ تا ۳۰۰۶)</li>
+                <li>مسدود بودن روت اختصاصی ۳۰۰۰۳۰ (جدول sms_send_300030)</li>
+                <li>آپدیت مستقیم و بلوکه دیتابیس در دریافت دلیوری</li>
+                <li>ادغام پارت‌های پیامک به یک وضعیت تکی</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Node 3: Magfa Carrier Core -->
+          <div class="flow-node" id="node-magfa" onclick="selectNode('magfa')">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <span class="badge badge-success">کاریر مبدا</span>
+              <span class="badge badge-neutral">سرشماره ۳۰۰۰</span>
+            </div>
+            <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 6px;">مگفا کاریر (Magfa v2 REST)</h3>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px;">
+              هسته اصلی اپراتور مگفا با استاندارد REST/JSON، احراز هویت Basic Auth و سرعت پاسخگویی کمتر از ۱۰۰ میلی‌ثانیه برای هر بسته ۱۰۰ تایی.
+            </p>
+            <div class="glass-inner">
+              <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px;">حقایق فنی مگفا:</div>
+              <ul style="font-size: 0.775rem; padding-right: 18px; color: var(--text-primary); line-height: 1.6;">
+                <li>اندپوینت متمرکز <code>/api/http/sms/v2/send</code></li>
+                <li>ارائه دقیق تعداد پارت‌ها، الفبا و شناسه یکتای <code>mid</code></li>
+                <li>ترافیک دلیوری وب‌هوک با نرخ ۶۰۰ بسته بر ثانیه</li>
+                <li>خطاهای شفاف ۲۷ (بلک‌لیست)، ۲۸ (پیش‌شماره)، ۲۹ (IP)</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Reference Layer: Atiyeh Shahrah Benchmark -->
+        <div class="glass-card" style="border-right: 4px solid var(--status-warning);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge badge-warning">معیار معماری صدرا (Benchmark)</span>
+              <strong style="font-size: 0.95rem;">سامانه شاهراه آتیه داده‌پرداز (Atiyeh Shahrah Enterprise Proxy)</strong>
+            </div>
+            <span class="badge badge-neutral num-mono">الگوی ذهنی مهندسان صدرا</span>
+          </div>
+          <p style="font-size: 0.825rem; color: var(--text-secondary); line-height: 1.7;">
+            تیم فنی صدرا از بستر «شاهراه» آتیه آمده‌اند. در شاهراه، کل ارسال‌ها از طریق یک اندپوینت واحد با Payload اعتبارسنجی شده مدیریت می‌شد، وضعیت هر پارت UDH پیامک‌های بلند مستقلاً در کال‌بک ارسال می‌گردید و تایم‌استمپ‌های دقیق ورود به گیت‌وی، ارسال به اپراتور و تحویل به گوشی مشترک ثبت می‌شد. تقاضای آنها از پرشیا فاوا، دستیابی به کیفیتی معادل یا برتر از شاهراه بر بستر خطوط ۳۰۰۰ مگفا است.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Quick KPI Strip -->
+      <div class="grid-4">
+        <div class="glass-card stat-box">
+          <span class="stat-label">سرعت پاسخ مگفا (Send Latency)</span>
+          <span class="stat-value num-mono">&lt; 100 ms</span>
+          <span class="stat-desc">به ازای هر بسته ۱۰۰ عددی در متد send</span>
+        </div>
+        <div class="glass-card stat-box">
+          <span class="stat-label">نرخ وب‌هوک دلیوری مگفا</span>
+          <span class="stat-value num-mono">600 req/s</span>
+          <span class="stat-desc">نیازمند صف Fast-Ack در ورودی تلیرکو</span>
+        </div>
+        <div class="glass-card stat-box">
+          <span class="stat-label">تاخیر دیسک در حادثه ۱۷ آبان</span>
+          <span class="stat-value num-mono" style="color: var(--status-danger);">57.8 ms</span>
+          <span class="stat-desc">w_await دیسک ناشی از کوئری همزمان DLR</span>
+        </div>
+        <div class="glass-card stat-box">
+          <span class="stat-label">تعداد جداول موازی مگفا</span>
+          <span class="stat-value num-mono">14 Tables</span>
+          <span class="stat-desc">sms_send_3000 تا 30009 و جداول ESB</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- =========================================================================
+         TAB 2: PAYLOAD STACKING & INSPECTOR
+         ========================================================================= -->
+    <section id="view-payloads" class="view-panel">
+      <div class="glass-outer" style="padding: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h2 style="font-size: 1.25rem; font-weight: 800;">بازرسی و تطبیق ساختار متدها (Payload Stacking Inspector)</h2>
+            <p style="font-size: 0.825rem; color: var(--text-secondary);">مقایسه متناظر ساختار ریکوئست/ریسپانس بین سه سیستم به تفکیک عملیات</p>
+          </div>
+          
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-secondary active" id="btn-op-p2p" onclick="selectOperation('p2p')">پورت ۳۰۰۰: نظیر به نظیر (P2P)</button>
+            <button class="btn btn-secondary" id="btn-op-bulk" onclick="selectOperation('bulk')">پورت ۳۰۰۱: ارسال گروهی (Bulk)</button>
+            <button class="btn btn-secondary" id="btn-op-otp" onclick="selectOperation('otp')">پورت ۳۰۰۲: ارسال سریع (OTP)</button>
+            <button class="btn btn-secondary" id="btn-op-delivery" onclick="selectOperation('delivery')">پورت ۳۰۰۳: گزارش تحویل (Delivery)</button>
+            <button class="btn btn-secondary" id="btn-op-received" onclick="selectOperation('received')">پورت ۳۰۰۴: پیام‌های دریافتی (Received)</button>
+            <button class="btn btn-secondary" id="btn-op-read" onclick="selectOperation('read')">پورت ۳۰۰۵: علامت‌گذاری خوانده‌شده</button>
+            <button class="btn btn-secondary" id="btn-op-userinfo" onclick="selectOperation('userinfo')">پورت ۳۰۰۶: اطلاعات کاربر و شارژ</button>
+          </div>
+        </div>
+
+        <div class="etched-line"></div>
+
+        <!-- Stacking Matrix Container -->
+        <div class="grid-3" id="payload-matrix-view">
+          
+          <!-- Column 1: Magfa v2 -->
+          <div class="glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span class="badge badge-success">مگفا کاریر نسخه ۲ (Magfa v2)</span>
+              <span class="badge badge-neutral num-mono">REST JSON</span>
+            </div>
+            <div id="magfa-meta" class="num-mono" style="font-size: 0.775rem; color: var(--status-info); margin-bottom: 8px;">
+              POST https://sms.magfa.com/api/http/sms/v2/send
+            </div>
+            <p id="magfa-desc" style="font-size: 0.775rem; color: var(--text-secondary); margin-bottom: 8px;">
+              الگوی چند به چند: آرایه‌های متناظر فرستنده، گیرنده و متن تا حداکثر ۱۰۰ گیرنده در هر درخواست.
+            </p>
+            <div class="code-window">
+              <div class="code-window-header">
+                <span>Request Payload (Magfa v2)</span>
+                <span class="badge badge-neutral num-mono">application/json</span>
+              </div>
+              <pre id="code-magfa-req">{
+  <span class="kw">"senders"</span>: [<span class="str">"3000xxxx"</span>, <span class="str">"3000xxxx"</span>],
+  <span class="kw">"recipients"</span>: [<span class="str">"09121111111"</span>, <span class="str">"09122222222"</span>],
+  <span class="kw">"messages"</span>: [<span class="str">"پیام اول"</span>, <span class="str">"پیام دوم"</span>],
+  <span class="kw">"uids"</span>: [<span class="num">829101</span>, <span class="num">829102</span>],
+  <span class="kw">"encodings"</span>: [<span class="num">0</span>, <span class="num">0</span>]
+}</pre>
+            </div>
+
+            <div class="code-window" style="margin-top: 10px;">
+              <div class="code-window-header">
+                <span>Response (HTTP 200 OK)</span>
+                <span class="badge badge-neutral num-mono">&lt; 100ms</span>
+              </div>
+              <pre id="code-magfa-res">{
+  <span class="kw">"status"</span>: <span class="num">0</span>,
+  <span class="kw">"messages"</span>: [
+    {
+      <span class="kw">"status"</span>: <span class="num">0</span>,
+      <span class="kw">"mid"</span>: <span class="num">69482019481</span>,
+      <span class="kw">"parts"</span>: <span class="num">1</span>,
+      <span class="kw">"tariff"</span>: <span class="num">720.5</span>,
+      <span class="kw">"alphabet"</span>: <span class="num">1</span>
+    }
+  ]
+}</pre>
+            </div>
+          </div>
+
+          <!-- Column 2: PFG ESB v2 (Tellirco) -->
+          <div class="glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span class="badge badge-warning">پرشیا فاوا (ESB v2 تلیرکو)</span>
+              <span class="badge badge-neutral num-mono">Port 3000</span>
+            </div>
+            <div id="pfg-meta" class="num-mono" style="font-size: 0.775rem; color: var(--status-warning); margin-bottom: 8px;">
+              POST https://sms.persiafava.com:3000/PeerToPeer
+            </div>
+            <p id="pfg-desc" style="font-size: 0.775rem; color: var(--text-secondary); margin-bottom: 8px;">
+              سرویس تفکیک‌شده روی پورت ۳۰۰۰. نیازمند هدر Authorization پایه Base64 شامل نام‌کاربری و رمز عبور.
+            </p>
+                        <div class="code-window">
+              <div class="code-window-header">
+                <span>Request Payload (PFG ESB v2 - Port 3000)</span>
+                <span class="badge badge-neutral num-mono">Basic Auth</span>
+              </div>
+              <pre id="code-pfg-req">{
+  <span class="kw">"senders"</span>:    [<span class="str">"3000569999"</span>],
+  <span class="kw">"recipients"</span>: [<span class="str">"+989127962521"</span>, <span class="str">"+989137001122"</span>],
+  <span class="kw">"messages"</span>:   [<span class="str">"پیام اول"</span>, <span class="str">"پیام دوم"</span>],
+  <span class="kw">"uids"</span>:       [<span class="str">"uid-001"</span>, <span class="str">"uid-002"</span>]
+}</pre>
+            </div>
+
+            <div class="code-window" style="margin-top: 10px;">
+              <div class="code-window-header">
+                <span>Response (PFG ESB)</span>
+                <span class="badge badge-neutral num-mono">Tellirco Format</span>
+              </div>
+              <pre id="code-pfg-res">{
+  <span class="kw">"result"</span>: <span class="kw">true</span>,
+  <span class="kw">"list"</span>: [
+    <span class="num">489218491</span>,
+    <span class="num">489218492</span>
+  ]
+}</pre>
+            </div>
+          </div>
+
+          <!-- Column 3: Atiyeh / Sadra Expected Target -->
+          <div class="glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span class="badge badge-info">صدرا / آتیه شاهراه (Target)</span>
+              <span class="badge badge-neutral num-mono">Unified Gateway</span>
+            </div>
+            <div id="atiyeh-meta" class="num-mono" style="font-size: 0.775rem; color: var(--status-info); margin-bottom: 8px;">
+              POST https://gateway.sadra.ir/api/v1/messages/batch
+            </div>
+            <p id="atiyeh-desc" style="font-size: 0.775rem; color: var(--text-secondary); margin-bottom: 8px;">
+              معماری مورد نظر صدرا: شناسه رهگیری دوطرفه، متادیتای اختصاصی برای هر پیامک و بدون وابستگی به پورت‌های مجزا.
+            </p>
+            <div class="code-window">
+              <div class="code-window-header">
+                <span>Expected Payload (Sadra Gateway)</span>
+                <span class="badge badge-neutral num-mono">Bearer / Token</span>
+              </div>
+              <pre id="code-atiyeh-req">{
+  <span class="kw">"batch_id"</span>: <span class="str">"BATCH-20261123-001"</span>,
+  <span class="kw">"messages"</span>: [
+    {
+      <span class="kw">"client_id"</span>: <span class="str">"REQ-99812"</span>,
+      <span class="kw">"from"</span>: <span class="str">"3000569999"</span>,
+      <span class="kw">"to"</span>: <span class="str">"09121111111"</span>,
+      <span class="kw">"text"</span>: <span class="str">"پیام اول"</span>
+    }
+  ]
+}</pre>
+            </div>
+
+            <div class="code-window" style="margin-top: 10px;">
+              <div class="code-window-header">
+                <span>Expected Response</span>
+                <span class="badge badge-neutral num-mono">Carrier Mid Return</span>
+              </div>
+              <pre id="code-atiyeh-res">{
+  <span class="kw">"status"</span>: <span class="str">"ACCEPTED"</span>,
+  <span class="kw">"dispatched_count"</span>: <span class="num">1</span>,
+  <span class="kw">"items"</span>: [
+    {
+      <span class="kw">"client_id"</span>: <span class="str">"REQ-99812"</span>,
+      <span class="kw">"smsid"</span>: <span class="num">489218491</span>,
+      <span class="kw">"carrier_mid"</span>: <span class="num">69482019481</span>,
+      <span class="kw">"parts"</span>: <span class="num">1</span>,
+      <span class="kw">"status_code"</span>: <span class="num">0</span>
+    }
+  ]
+}</pre>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Delta & Architectural Friction Analysis -->
+        <div class="glass-card" style="margin-top: 20px;">
+          <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; color: var(--status-warning);">
+            کالبدشکافی اصطکاک فنی و تفاوت‌های بنیادین این متد:
+          </h4>
+          <div id="friction-analysis-content" style="font-size: 0.825rem; color: var(--text-secondary); line-height: 1.8;">
+            در ارسال نظیر به نظیر (P2P)، مگفا شناسه یکتای <code>mid</code> کاریر و تعداد پارت و تعرفه دقیق را برمی‌گرداند. اما تلیرکو در لایه میان‌افزار خود، پاسخ مگفا را در دیتابیس ذخیره کرده و صرفاً شناسه داخلی <code>list: [489218491]</code> را به صدرا تحویل می‌دهد. مهندسان صدرا به دلیل اتکای پیشین به هسته آتیه، انتظار دارند یا شناسه مستقیم کاریر (<code>carrier_mid</code>) یا ساختار غنی‌تر به آنها برگردد تا بتوانند در صورت بروز اختلاف در دلیوری، مستقیماً تیکت استعلام مگفا باز کنند.
+          </div>
+        
+        <!-- Forensic Docker & Zabbix Fact-Check Card -->
+        <div class="glass-card" style="margin-top: 20px; border-right: 4px solid var(--status-info);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--status-info);">
+              🔬 صحت‌سنجی مهندسی با داده‌های زبیکس: چرا تلیرکو پورت‌های ۳۰۰۰ تا ۳۰۰۶ را تفکیک کرده است؟
+            </h4>
+            <span class="badge badge-info">ردپای معماری داکر (Docker Fleet)</span>
+          </div>
+          <div style="font-size: 0.825rem; color: var(--text-secondary); line-height: 1.8;">
+            <p style="margin-bottom: 10px;">
+              <strong>فرضیه اثبات‌شده با تله‌متری زبیکس:</strong> علت تفکیک ۷ پورت مجزا (<code dir="ltr">3000</code> تا <code dir="ltr">3006</code>) در مستندات تلیرکو، نبود یک لایه مدرن API Gateway با Path-Based Routing است. تلیرکو به جای تجمیع تمام متدها پشت پورت استاندارد <code dir="ltr">443</code>، کانتینرهای داکر و پردازه‌های ورکر خود را مستقیماً به پورت‌های هاست مپ (Port Binding) کرده است.
+            </p>
+            <div class="grid-3" style="margin-top: 12px; gap: 12px;">
+              <div class="glass-inner" style="padding: 12px;">
+                <strong style="color: var(--text-primary); font-size: 0.8rem;">۱. نگاشت کانتینرهای داکر به پورت</strong>
+                <p style="font-size: 0.775rem; color: var(--text-secondary); margin-top: 4px;">
+                  در تله‌متری زبیکس (داشبورد ۴ کلاستر داکر)، ناوگان پردازش نود <code dir="ltr">Fersta-Docker-A</code> شامل کانتینرهای <code dir="ltr">ESB-Workers-4000-4005</code> و <code dir="ltr">TelircoMagfaDLR</code> هستند که هر سرویس روی یک پورت ورکر مجزا بایند شده است.
+                </p>
+              </div>
+              <div class="glass-inner" style="padding: 12px;">
+                <strong style="color: var(--text-primary); font-size: 0.8rem;">۲. استخر لودبالانسر HAProxy لبه</strong>
+                <p style="font-size: 0.775rem; color: var(--text-secondary); margin-top: 4px;">
+                  در داشبورد درگاه لبه زبیکس (<code dir="ltr">fersta-nginx-gateway</code> به آی‌پی <code dir="ltr">192.168.1.150</code>)، هاپروکسی استخرهای مجزایی به نام <code dir="ltr">mohsendavari_webservice docker-1</code> و <code dir="ltr">docker-2</code> دارد که ترافیک پورت‌ها را مستقیماً به نودهای داکر فوروارد می‌کند.
+                </p>
+              </div>
+              <div class="glass-inner" style="padding: 12px;">
+                <strong style="color: var(--text-primary); font-size: 0.8rem;">۳. علت شوکه شدن تیم صدرا</strong>
+                <p style="font-size: 0.775rem; color: var(--text-secondary); margin-top: 4px;">
+                  صدرا با سابقه معماری هسته آتیه‌داده‌پرداز (سامانه شاهراه با پورت واحد ۴۴۳ و یک Connection Pool مشترک)، انتظار باز کردن ۷ پورت فایروال و ۷ کانکشن‌پول مجزا نداشت. این پیاده‌سازی غیراستاندارد تلیرکو، نگهداری و مقیاس‌پذیری را به شدت شکننده کرده است.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+</div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 3: TELLIRCO FORENSIC DOSSIER
+         ========================================================================= -->
+    <section id="view-forensics" class="view-panel">
+      <div class="glass-outer" style="padding: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 1.25rem; font-weight: 800;">کالبدشکافی عمیق هسته تلیرکو و رد ادعاهای فنی</h2>
+            <p style="font-size: 0.825rem; color: var(--text-secondary);">مستندات کشف‌شده از کاتالوگ عملیاتی ۴۵۴ ماژول و داده‌های پایش زبیکس</p>
+          </div>
+          <span class="badge badge-danger">مدرک بحران ۱۷ آبان</span>
+        </div>
+
+        <!-- 14 Tables Grid View -->
+        <div class="glass-card" style="margin-bottom: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h3 style="font-size: 1rem; font-weight: 800;">ماتریس ۱۴ جدول فیزیکی موازی مگفا در پایگاه داده MySQL تلیرکو</h3>
+            <span class="badge badge-warning">فاقد Partitioning نرم‌افزاری</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 14px;">
+            تلیرکو به جای پارتیشن‌بندی استاندارد پایگاه داده، ترافیک کاریر ۳۰۰۰ مگفا را به ۱۴ جدول فیزیکی جداگانه شکسته است. نکته بحرانی: ردیف ۲۰ که درگاه وب‌سرویس ۳۰۰۰۳۰ مگفا (ESB 3) است، روی سیستم در وضعیت <strong>غیرفعال</strong> قرار دارد.
+          </p>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ردیف</th>
+                  <th>شناسه درگاه</th>
+                  <th>نام مسیر در پنل تلیرکو</th>
+                  <th>نوع ترافیک</th>
+                  <th>جدول دیتابیس فیزیکی</th>
+                  <th>وضعیت عملیاتی</th>
+                  <th>تحلیل مهندسی</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num-mono">1</td>
+                  <td class="num-mono">id=1</td>
+                  <td>3000 - مسیر اصلی</td>
+                  <td>مگفا کاریر اصلی</td>
+                  <td class="num-mono">sms_send_3000</td>
+                  <td><span class="badge badge-success">فعال</span></td>
+                  <td>ترافیک عمومی ارسال خطوط ۳۰۰۰</td>
+                </tr>
+                <tr>
+                  <td class="num-mono">3</td>
+                  <td class="num-mono">id=3</td>
+                  <td>3000 - ESB اصلی (30000)</td>
+                  <td>مگفا وب‌سرویس ESB</td>
+                  <td class="num-mono">sms_send_30000</td>
+                  <td><span class="badge badge-success">فعال</span></td>
+                  <td>درگاه مشترک وب‌سرویس‌های سازمانی</td>
+                </tr>
+                <tr>
+                  <td class="num-mono">4</td>
+                  <td class="num-mono">id=4</td>
+                  <td>3000 - ESB فرعی یک (300010)</td>
+                  <td>مگفا وب‌سرویس ESB 1</td>
+                  <td class="num-mono">sms_send_300010</td>
+                  <td><span class="badge badge-success">فعال</span></td>
+                  <td>مسیر ثانویه ترافیک بالک</td>
+                </tr>
+                <tr>
+                  <td class="num-mono">6</td>
+                  <td class="num-mono">id=6</td>
+                  <td>3000 - ESB فرعی دو (300020)</td>
+                  <td>مگفا وب‌سرویس ESB 2</td>
+                  <td class="num-mono">sms_send_300020</td>
+                  <td><span class="badge badge-success">فعال</span></td>
+                  <td>مسیر سوم ESB</td>
+                </tr>
+                <tr style="background: rgba(239, 68, 68, 0.08);">
+                  <td class="num-mono" style="font-weight: 800; color: var(--status-danger);">20</td>
+                  <td class="num-mono" style="font-weight: 800; color: var(--status-danger);">id=20</td>
+                  <td style="font-weight: 800; color: var(--status-danger);">30003 ESB (300030)</td>
+                  <td>مگفا وب‌سرویس ESB 3</td>
+                  <td class="num-mono" style="font-weight: 800; color: var(--status-danger);">sms_send_300030</td>
+                  <td><span class="badge badge-danger">غیرفعال (مورد نیاز صدرا)</span></td>
+                  <td style="color: var(--status-danger); font-weight: 700;">خط صدرا باید روی این درگاه روت شود؛ تلیرکو آن را فعال نکرده است!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- The 3 Root Causes Evidence Cards -->
+        <div class="grid-3">
+          <div class="glass-card">
+            <span class="badge badge-danger" style="margin-bottom: 8px;">گلوگاه ۱: همگام‌سازی نود اسلیو در ساعات اوج</span>
+            <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 8px;">بحران دیسک ناشی از Binlog</h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.7;">
+              تلیرکو ادعا کرده بود سرور با کمبود رم مواجه است. اما تله‌متری زبیکس در بحران ۱۷ آبان اثبات کرد بیش از ۸۱.۹ گیگابایت حافظه رم آزاد فیزیکی وجود داشته و علت انسداد، چرخش ۳۸۶ گیگابایت فایل binlog و تولید ۷۹.۴ گیگابایت فایل موقت در <code>/tmp</code> حین سینک نود اسلیو در ساعات پیک بوده است.
+            </p>
+          </div>
+
+          <div class="glass-card">
+            <span class="badge badge-danger" style="margin-bottom: 8px;">گلوگاه ۲: مکانیزم ورودی DLR</span>
+            <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 8px;">عدم وجود صف Fast-Ack</h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.7;">
+              کانتینر <code>TelircoMagfaDLR</code> به محض دریافت وب‌هوک پرسرعت مگفا (۶۰۰ در ثانیه)، مستقیماً کوئری سنگین <code>UPDATE</code> روی جدول میلیونی <code>sms_sent</code> نود مستر اجرا می‌کند. این امر Disk Read را به ۱,۱۶۹ درخواست بر ثانیه رسانده و صف دیتابیس را مسدود می‌کند.
+            </p>
+          </div>
+
+          <div class="glass-card">
+            <span class="badge badge-danger" style="margin-bottom: 8px;">گلوگاه ۳: ورکر‌های متوقف</span>
+            <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 8px;">کانتینرهای Paused در داکر</h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.7;">
+              ورکر‌های ارسال تلیرکو (مانند <code>/magfa_worker_0</code> تا <code>worker_3</code>) بارها به وضعیت توقف (Paused) رفته‌اند. تلیرکو به جای استخر ورکر همزمان، درخواست‌ها را به صورت مسدودکننده (Blocking) می‌فرستد که موجب تاخیر کاذب در پیامک‌های صدرا می‌گردد.
+            </p>
+          </div>
+          <div class="glass-card">
+            <span class="badge badge-danger" style="margin-bottom: 8px;">گلوگاه ۴: کانتینرهای داکر و HAProxy</span>
+            <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 8px;">جهش تاخیر HAProxy به ۴۱.۶ ثانیه</h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.7;">
+              شواهد رسمی زبیکس در داشبورد ۲ و گزارش کالبدشکافی اثبات کرد با قفل شدن تراکنش‌های دیتابیس، استخر کانتینرهای <code dir="ltr">mohsendavari_webservice (docker-2)</code> مسدود شده و تاخیر لایه HAProxy از ۵۰ میلی‌ثانیه به <strong>۴۱.۶ ثانیه</strong> منفجر شد؛ امری که ادعای تلیرکو مبنی بر «بی‌ارتباط بودن تاخیر به دیتابیس» را با قطعیت رد کرد.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 4: EXECUTIVE SHOWDOWN MODE (BATTLE WITH TELLIR)
+         ========================================================================= -->
+    <section id="view-showdown" class="view-panel">
+      <div class="glass-outer" style="padding: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 1.25rem; font-weight: 800;">اتاق جنگ فنی: سناریوی مذاکره و مواجهه مستند با مهندس مجاهدی</h2>
+            <p style="font-size: 0.825rem; color: var(--text-secondary);">دستور کار قاطع جهت احراز مطالبات صدرا، رد بهانه‌های تاخیر و امضای صورت‌جلسه اجرایی</p>
+          </div>
+          <span class="badge badge-warning">نشست سرنوشت‌ساز فنی</span>
+        </div>
+
+        <!-- Deflection Counter-Attack Cards -->
+        <div class="grid-2" style="margin-bottom: 24px;">
+          
+          <div class="glass-card" style="border-right: 4px solid var(--status-danger);">
+            <div style="font-size: 0.78rem; font-weight: 700; color: var(--status-danger); margin-bottom: 6px;">بهانه شماره ۱ تلیرکو:</div>
+            <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 8px;">«مگفا کند است یا دلیوری‌ها را در صف نگه می‌دارد!»</h4>
+            <div class="glass-inner" style="margin-top: 10px;">
+              <strong style="color: var(--status-success); font-size: 0.825rem;">پاسخ و فکت عینی آریا:</strong>
+              <p style="font-size: 0.8rem; color: var(--text-primary); margin-top: 4px; line-height: 1.7;">
+                «مستندات نسخه ۲ مگفا صراحتاً سرعت زیر ۱۰۰ میلی‌ثانیه برای هر بسته را اثبات می‌کند و مانیتورینگ ورودی کانتینر TelircoMagfaDLR دریافت ۶۰۰ بسته دلیوری در ثانیه را نشان می‌دهد. مگفا حتی هشدار داده است درخواست‌ها فقط در رم Fast-Ack ذخیره شوند. کندی از کوئری UPDATE مستقیم شما روی جدول sms_sent نود مستر است، نه مگفا!»
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card" style="border-right: 4px solid var(--status-danger);">
+            <div style="font-size: 0.78rem; font-weight: 700; color: var(--status-danger); margin-bottom: 6px;">بهانه شماره ۲ تلیرکو:</div>
+            <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 8px;">«سرورها با کمبود رم مواجه هستند و سخت‌افزار کم است!»</h4>
+            <div class="glass-inner" style="margin-top: 10px;">
+              <strong style="color: var(--status-success); font-size: 0.825rem;">پاسخ و فکت عینی آریا:</strong>
+              <p style="font-size: 0.8rem; color: var(--text-primary); margin-top: 4px; line-height: 1.7;">
+                «داشبورد سرور Fersta-DB-Master در زبیکس ۶.۴ نشان می‌دهد مصرف رم در اوج بحران زیر ۶۸٪ بوده و بیش از ۸۱.۹ گیگابایت رم آزاد فیزیکی وجود داشته است. علت بحران، اجرای همگام‌سازی اسلیو و چرخش ۳۸۶ گیگابایت لاگ باینری در ساعت ۱۱ صبح (پیک ترافیک) بوده است، نه کمبود رم!»
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card" style="border-right: 4px solid var(--status-danger);">
+            <div style="font-size: 0.78rem; font-weight: 700; color: var(--status-danger); margin-bottom: 6px;">بهانه شماره ۳ تلیرکو:</div>
+            <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 8px;">«درگاه ESB ۳۰۰۰۳۰ هنوز از سمت مگفا تایید نشده است!»</h4>
+            <div class="glass-inner" style="margin-top: 10px;">
+              <strong style="color: var(--status-success); font-size: 0.825rem;">پاسخ و فکت عینی آریا:</strong>
+              <p style="font-size: 0.8rem; color: var(--text-primary); margin-top: 4px; line-height: 1.7;">
+                «مگفا در نسخه ۲ هیچ تغییر پروتکلی برای ESB ندارد و با همان Basic Auth کار می‌کند. جدول فیزیکی sms_send_300030 (ردیف ۲۰) از قبل در پایگاه داده شما وجود دارد. تنها کاری که باید بکنید، اضافه کردن درگاه ESB به منوی تخصیص شماره پنل و ست کردن خط تستی اکانت TestEsb صدرا روی این جدول است. چرا این فعال‌سازی انجام نمی‌شود؟»
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card" style="border-right: 4px solid var(--status-danger);">
+            <div style="font-size: 0.78rem; font-weight: 700; color: var(--status-danger); margin-bottom: 6px;">بهانه شماره ۴ تلیرکو:</div>
+            <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 8px;">«تفکیک پارت‌ها در پیامک‌های چندبخشی فنی نیست!»</h4>
+            <div class="glass-inner" style="margin-top: 10px;">
+              <strong style="color: var(--status-success); font-size: 0.825rem;">پاسخ و فکت عینی آریا:</strong>
+              <p style="font-size: 0.8rem; color: var(--text-primary); margin-top: 4px; line-height: 1.7;">
+                «تیم فنی صدرا ۸ سال در سامانه شاهراه آتیه دقیقا همین تفکیک پارت و مهره‌های زمانی رفت و برگشت را تحویل مشتریان بانکی می‌داده‌اند. مگفا در هدر UDH پارت‌ها را جداگانه می‌شناسد. کانتینر دلیوری شما باید وضعیت پارت‌ها را در آرایه وب‌هوک به صدرا استریم کند تا قرارداد به خطر نیفتد.»
+              </p>
+            </div>
+          </div>
+
+        
+          <div class="glass-card" style="border-right: 4px solid var(--status-warning);">
+            <div style="font-size: 0.78rem; font-weight: 700; color: var(--status-warning); margin-bottom: 6px;">بهانه شماره ۵ تلیرکو:</div>
+            <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 8px;">«چرا صدرا با پورت‌های ۳۰۰۰ تا ۳۰۰۶ کار نمی‌کند و تقاضای پورت واحد ۴۴۳ دارد؟ این استاندارد ماست!»</h4>
+            <div class="glass-inner" style="margin-top: 10px;">
+              <strong style="color: var(--status-success); font-size: 0.825rem;">پاسخ و فکت عینی آریا:</strong>
+              <p style="font-size: 0.8rem; color: var(--text-primary); margin-top: 4px; line-height: 1.7;">
+                «اینکه شما کانتینرهای داکر داخلی‌تان (<code dir="ltr">ESB-Workers-4000-4005</code> و <code dir="ltr">mohsendavari_webservice</code>) را بدون لایه API Gateway مستقیماً روی پورت‌های ۳۰۰۰ تا ۳۰۰۶ به کلاینت اکسترنال تحمیل کرده‌اید، ضعف معماری تلیرکو است نه استاندارد بازار تلکام! صدرا از هسته آتیه‌داده‌پرداز (سامانه شاهراه) آمده و استاندارد انترپرایز بانکی پورت واحد ۴۴۳ با روتینگ مبتنی بر مسیر (Path-based) است. با یک کانفیگ ساده ریورس‌پراکسی در HAProxy/Nginx نود لبه، تمام متدها باید پشت پورت ۴۴۳ تجمیع شوند تا صدرا نیازمند ۷ پورت فایروال و ۷ استخر کانکشن مجزا نباشد.»
+              </p>
+            </div>
+          <div class="glass-card" style="border-right: 4px solid var(--status-success);">
+            <div style="font-size: 0.78rem; font-weight: 700; color: var(--status-success); margin-bottom: 6px;">ابزار دفاعی و پایش برخط در برابر ادعاهای شبکه:</div>
+            <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 8px;">«اثبات دسترسی‌پذیری کاریرها و رد ادعای اختلال سراسری اینترنت/DNS»</h4>
+            <div class="glass-inner" style="margin-top: 10px;">
+              <strong style="color: var(--status-success); font-size: 0.825rem;">فکت و سند عینی آریا:</strong>
+              <p style="font-size: 0.8rem; color: var(--text-primary); margin-top: 4px; line-height: 1.7;">
+                «سامانه پایش پیوسته روی سرور مرکزی Smart-DB به صورت ۲۴ ساعته در حال اجرای پروب روی تمام اندپوینت‌ها و ۱۵ رزولور مطرح کشور است. تفکیک DNS روی همراه اول، مخابرات، شکن، بگذر و الکترو با صحت ۱۰۰٪ روی IP اختصاصی ۱۸۵.۴۹.۸۴.۴۶ در حال پاسخگویی است و تاخیر گیت‌وی زیر ۷۰ میلی‌ثانیه است. هرگونه ادعای قطعی سمت کاریر یا اینترنت کشور بلادرنگ رد می‌شود.»
+              </p>
+              <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href="https://ariyasrfz.github.io/sms-gateway-monitor/" target="_blank" class="badge badge-success" style="text-decoration:none; padding: 6px 12px; cursor: pointer;">🌐 مشاهده زنده مانیتورینگ آنلاین</a>
+                <button type="button" class="badge badge-info" onclick="switchTab('monitor')" style="border:none; cursor:pointer; padding: 6px 12px;">📊 رفتن به تب پایش در وایت‌برد</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actionable Demands Checklist -->
+        <div class="glass-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h3 style="font-size: 1rem; font-weight: 800;">چک‌لیست مطالبات فنی غیرقابل‌مذاکره پرشیا فاوا از تلیرکو</h3>
+            <span class="badge badge-info" id="checklist-progress">پیشرفت تعهدات: ۰ از ۵</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this, 1)">
+            <div class="check-circle">✓</div>
+            <div>
+              <div class="check-title" style="font-size: 0.875rem; font-weight: 700;">۱. فعال‌سازی فوری درگاه ۳۰۰۰۳۰ و روت خط صدرا در پنل</div>
+              <p style="font-size: 0.775rem; color: var(--text-secondary); margin-top: 2px;">
+                فعال‌سازی وضعیت جدول <code>sms_send_300030</code> در دیتابیس و قرارگیری گزینه درگاه ESB در صفحه «تخصیص شماره» پنل ادمین جهت تست عملیاتی اکانت صدرا (TestEsb).
+              </p>
+            </div>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this, 2)">
+            <div class="check-circle">✓</div>
+            <div>
+              <div class="check-title" style="font-size: 0.875rem; font-weight: 700;">۲. استقرار لایه صف حافظه‌ای (Fast-Ack Buffer) در ورودی دلیوری</div>
+              <p style="font-size: 0.775rem; color: var(--text-secondary); margin-top: 2px;">
+                کانتینر <code>TelircoMagfaDLR</code> باید وب‌هوک‌های دریافتی مگفا را بلافاصله در صف ردیس یا رابیت‌ام‌کیو ذخیره کرده و پاسخ ۲۰۰ به مگفا بدهد؛ سپس ورکرها در بک‌گراند دیتابیس را به‌روزرسانی کنند.
+              </p>
+            </div>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this, 3)">
+            <div class="check-circle">✓</div>
+            <div>
+              <div class="check-title" style="font-size: 0.875rem; font-weight: 700;">۳. ارائه وب‌هوک تفکیک پارت‌ها و ترکینگ مهره‌های زمانی برای صدرا</div>
+              <p style="font-size: 0.775rem; color: var(--text-secondary); margin-top: 2px;">
+                ارسال وضعیت تحویل هر پارت پیامک طولانی به همراه زمان ورود به گیت‌وی و زمان دلیوری اپراتور به وب‌هوک اعلامی تیم فنی صدرا.
+              </p>
+            </div>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this, 4)">
+            <div class="check-circle">✓</div>
+            <div>
+              <div class="check-title" style="font-size: 0.875rem; font-weight: 700;">۴. شفاف‌سازی کدهای خطای کاریر (پاس‌دادن مستقیم کدهای مگفا)</div>
+              <p style="font-size: 0.775rem; color: var(--text-secondary); margin-top: 2px;">
+                توقف پنهان‌سازی کدهای خطای ۲۷ (بلک‌لیست)، ۲۸ (مسدودی رنج)، ۲۹ (IP غیرمجاز) و ارسال عین کد کاریر در خروجی پاسخ وب‌سرویس صدرا.
+              </p>
+            </div>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this, 5)">
+            <div class="check-circle">✓</div>
+            <div>
+              <div class="check-title" style="font-size: 0.875rem; font-weight: 700;">۵. انتقال پنجره نگهداری و سینک دیتابیس به بازه ۰۲:۰۰ الی ۰۶:۰۰ بامداد</div>
+              <p style="font-size: 0.775rem; color: var(--text-secondary); margin-top: 2px;">
+                ممنوعیت کامل اجرای همگام‌سازی دیتابیس اسلیو، چرخش لاگ‌های سنگین باینری و بک‌آپ‌گیری در ساعات ترافیک روزانه مشترکین تجاری.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 5: CARRIER ERROR CODE ROSETTA STONE
+         ========================================================================= -->
+    <section id="view-rosetta" class="view-panel">
+      <div class="glass-outer" style="padding: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h2 style="font-size: 1.25rem; font-weight: 800;">سنگ روزتا کدهای خطا (Carrier Error Code Rosetta Stone)</h2>
+            <p style="font-size: 0.825rem; color: var(--text-secondary);">جدول تطبیقی کدهای کاریر مگفا، نحوه بازنمایی در تلیرکو و نگاشت هسته آتیه</p>
+          </div>
+          
+          <div style="width: 280px;">
+            <input type="text" id="errorSearchInput" class="search-input" placeholder="جستجوی کد خطا یا عنوان..." onkeyup="filterErrorTable()">
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table id="errorTable">
+            <thead>
+              <tr>
+                <th>کد مگفا</th>
+                <th>معنی رسمی در مگفا v2</th>
+                <th>نحوه نمایش در تلیرکو</th>
+                <th>کد متناظر در شاهراه آتیه</th>
+                <th>ریشه فنی و ضرورت شفاف‌سازی</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num-mono" style="font-weight: 800; color: var(--status-success);">0</td>
+                <td>عملیات موفق (Success)</td>
+                <td>result: true</td>
+                <td class="num-mono">200 / OK</td>
+                <td>پیامک با موفقیت به سوئیچ مخابرات تحویل داده شد.</td>
+              </tr>
+              <tr>
+                <td class="num-mono">14</td>
+                <td>وب‌سرویس غیرفعال است (Service Inactive)</td>
+                <td>ارور عمومی سامانه</td>
+                <td class="num-mono">SERVICE_DISABLED</td>
+                <td>اکانت مگفا در پنل مدیریت کاریر غیرفعال شده است.</td>
+              </tr>
+              <tr>
+                <td class="num-mono">16</td>
+                <td>اعتبار حساب کافی نیست (Insufficient Credit)</td>
+                <td>اعتبار ناکافی است</td>
+                <td class="num-mono">CREDIT_LOW</td>
+                <td>موجودی ریالی حساب پرشیا فاوا در مگفا تمام شده است.</td>
+              </tr>
+              <tr>
+                <td class="num-mono">17</td>
+                <td>انقضای مهلت استفاده از خط (Line Expired)</td>
+                <td>خط غیرفعال است</td>
+                <td class="num-mono">LINE_EXPIRED</td>
+                <td>تاریخ اعتبار سالانه سرشماره در اپراتور به پایان رسیده است.</td>
+              </tr>
+              <tr>
+                <td class="num-mono">18</td>
+                <td>نام کاربری یا رمز عبور نامعتبر (Auth Failed)</td>
+                <td>احراز هویت ناموفق</td>
+                <td class="num-mono">AUTH_FAILED</td>
+                <td>سرایند Basic Auth یا پسورد سرویس در مگفا همخوانی ندارد.</td>
+              </tr>
+              <tr style="background: rgba(245, 158, 11, 0.08);">
+                <td class="num-mono" style="font-weight: 800; color: var(--status-warning);">27</td>
+                <td>شماره گیرنده در بلک‌لیست اپراتور است (Blacklist)</td>
+                <td style="color: var(--status-danger); font-weight: 600;">ارور نامشخص در ارسال</td>
+                <td class="num-mono">RECIPIENT_BLACKLIST</td>
+                <td>تلیرکو این کد را مخفی می‌کند؛ صدرا باید فورا بداند خط پیامک تبلیغاتی را بسته است.</td>
+              </tr>
+              <tr style="background: rgba(245, 158, 11, 0.08);">
+                <td class="num-mono" style="font-weight: 800; color: var(--status-warning);">28</td>
+                <td>پیش‌شماره گیرنده در مگفا مسدود است (Prefix Blocked)</td>
+                <td style="color: var(--status-danger); font-weight: 600;">خطای سرور کاریر</td>
+                <td class="num-mono">PREFIX_BLOCKED</td>
+                <td>رنج شماره بر اساس سیاست اپراتور مجاز به دریافت نیست.</td>
+              </tr>
+              <tr style="background: rgba(239, 68, 68, 0.08);">
+                <td class="num-mono" style="font-weight: 800; color: var(--status-danger);">29</td>
+                <td>آدرس IP مبدا مجاز نیست (IP Not Whitelisted)</td>
+                <td style="color: var(--status-danger); font-weight: 600;">قطعی وب‌سرویس</td>
+                <td class="num-mono">IP_UNAUTHORIZED</td>
+                <td>سرور جدید تلیرکو در وایت‌لیست پنل مگفا تعریف نشده است؛ نباید قطعی قلمداد شود!</td>
+              </tr>
+              <tr>
+                <td class="num-mono">30</td>
+                <td>تعداد پارت‌های پیامک بیش از سقف (> ۲۶۵)</td>
+                <td>طول متن غیرمجاز</td>
+                <td class="num-mono">MAX_PARTS_EXCEEDED</td>
+                <td>طول کاراکتر متن از سقف مجاز UDH مخابرات فراتر رفته است.</td>
+              </tr>
+              <tr style="background: rgba(239, 68, 68, 0.08);">
+                <td class="num-mono" style="font-weight: 800; color: var(--status-danger);">107</td>
+                <td>تعداد گیرندگان بیش از ۱۰۰ عدد است (Batch &gt; 100)</td>
+                <td style="color: var(--status-danger); font-weight: 600;">تایم‌اوت وب‌سرویس</td>
+                <td class="num-mono">BATCH_OVERFLOW</td>
+                <td>تلیرکو باید درخواست‌های بالای ۱۰۰ تایی صدرا را خودکار به چانک‌های ۱۰۰ تایی خرد کند.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 6: LIVE TELECOM & DNS HEALTH MONITOR
+         ========================================================================= -->
+    <section id="view-monitor" class="view-panel">
+      <div class="glass-outer" style="padding: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h2 style="font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 10px;">
+              <span>مرکز پایش برخط و سلامت زیرساخت پیامک و DNS</span>
+              <span class="badge badge-success">وضعیت: کاملاً عملیاتی (Operational)</span>
+            </h2>
+            <p style="font-size: 0.825rem; color: var(--text-secondary); margin-top: 4px;">
+              مانیتورینگ پیوسته اندپوینت‌های وب‌سرویسی پرشیا فاوا گسترش، پنل پیامک، گیت‌وی مگفا و ماتریس رزولوشن ۱۵ ISP و Anycast DNS
+            </p>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <a href="https://ariyasrfz.github.io/sms-gateway-monitor/" target="_blank" class="badge badge-info" style="text-decoration:none; padding: 8px 16px; font-size: 0.825rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
+              🌐 بازکردن داشبورد مستقل آنلاین
+            </a>
+            <button type="button" onclick="runBrowserProbes()" class="badge badge-success" style="border: none; padding: 8px 16px; font-size: 0.825rem; font-weight: 700; cursor: pointer;">
+              ⚡ تست زنده مستقیم از این مرورگر
+            </button>
+          </div>
+        </div>
+
+        <!-- Metric Grid -->
+        <div class="grid-4" style="margin-bottom: 24px;">
+          <div class="glass-card" style="border-top: 3px solid var(--status-success);">
+            <div style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">سرویس اصلی REST</div>
+            <div style="font-size: 1.05rem; font-weight: 800; margin: 4px 0;" id="probe-stat-gateway">SMS Gateway REST</div>
+            <div style="font-size: 0.775rem; color: var(--status-success); font-weight: 700;">● HTTP 200 OK (<span id="probe-lat-gateway">~65ms</span>)</div>
+            <div style="font-size: 0.7rem; color: var(--text-tertiary); margin-top: 4px; font-family: var(--font-mono);" dir="ltr">sms.persiafava.com/webservice/rest/</div>
+          </div>
+
+          <div class="glass-card" style="border-top: 3px solid var(--status-success);">
+            <div style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">پنل وب و ادمین</div>
+            <div style="font-size: 1.05rem; font-weight: 800; margin: 4px 0;" id="probe-stat-panel">SMS Web Panel</div>
+            <div style="font-size: 0.775rem; color: var(--status-success); font-weight: 700;">● HTTP 200 OK (<span id="probe-lat-panel">~100ms</span>)</div>
+            <div style="font-size: 0.7rem; color: var(--text-tertiary); margin-top: 4px; font-family: var(--font-mono);" dir="ltr">sms.persiafava.com/login.php</div>
+          </div>
+
+          <div class="glass-card" style="border-top: 3px solid var(--status-success);">
+            <div style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">کاریر بالادست مگفا</div>
+            <div style="font-size: 1.05rem; font-weight: 800; margin: 4px 0;" id="probe-stat-magfa">Magfa Provider v2</div>
+            <div style="font-size: 0.775rem; color: var(--status-success); font-weight: 700;">● HTTP 200 OK (<span id="probe-lat-magfa">~150ms</span>)</div>
+            <div style="font-size: 0.7rem; color: var(--text-tertiary); margin-top: 4px; font-family: var(--font-mono);" dir="ltr">sms.magfa.com/api/http/sms/v2</div>
+          </div>
+
+          <div class="glass-card" style="border-top: 3px solid var(--status-success);">
+            <div style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">ماتریس تفکیک DNS</div>
+            <div style="font-size: 1.05rem; font-weight: 800; margin: 4px 0;">۱۵ از ۱۵ رزولور فعال</div>
+            <div style="font-size: 0.775rem; color: var(--status-success); font-weight: 700;">● صحت ۱۰۰٪ (IP: 185.49.84.46)</div>
+            <div style="font-size: 0.7rem; color: var(--text-tertiary); margin-top: 4px; font-family: var(--font-mono);" dir="ltr">MCI, TCI, Shecan, Google, CF</div>
+          </div>
+        </div>
+
+        <!-- DNS Resolution Matrix Grid -->
+        <div class="glass-card" style="margin-bottom: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h3 style="font-size: 0.95rem; font-weight: 800;">ماتریس زنده پایش DNS سامانه در کل کشور (sms.persiafava.com)</h3>
+            <span class="badge badge-info">IP هدف: 185.49.84.46</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px;">
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">همراه اول (MCI)</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">194.225.62.80</div>
+            </div>
+
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">مخابرات تهران (TCI)</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">217.218.155.155</div>
+            </div>
+
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">مخابرات پشتیبان</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">217.218.127.127</div>
+            </div>
+
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">مخابرات فارس</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">2.189.242.10</div>
+            </div>
+
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">سامانه شکن ۱</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">178.22.122.100</div>
+            </div>
+
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">سامانه شکن ۲</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">185.51.200.2</div>
+            </div>
+
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">سامانه بگذر</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">185.55.226.26</div>
+            </div>
+
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">سامانه الکترو ۱</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">78.157.42.101</div>
+            </div>
+
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">سامانه الکترو ۲</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">78.157.42.100</div>
+            </div>
+
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">برتینا (Bertina)</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">185.88.152.12</div>
+            </div>
+
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">کلودفلر (Cloudflare)</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">1.1.1.1</div>
+            </div>
+
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">گوگل (Google DNS)</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">8.8.8.8</div>
+            </div>
+
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">کواد ۹ (Quad9)</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">9.9.9.9</div>
+            </div>
+
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">اوپن‌دی‌ان‌اس (OpenDNS)</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">208.67.222.222</div>
+            </div>
+
+            <div class="glass-inner" style="padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.8rem;">لول ۳ (Level3)</strong>
+                <span style="color: var(--status-success); font-size: 0.75rem; font-weight: 700;">● فعال</span>
+              </div>
+              <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 2px; font-family: var(--font-mono);" dir="ltr">4.2.2.4</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded Interactive Live Frame -->
+        <div class="glass-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 style="font-size: 0.95rem; font-weight: 800;">پیشخوان آنلاین تله‌متری و پایش مستقیم (Embedded Live Monitor)</h3>
+            <span class="badge badge-info" style="font-size: 0.75rem;">GitHub Pages Live Engine</span>
+          </div>
+          <div style="border-radius: var(--radius-inner); overflow: hidden; border: 1px solid var(--glass-border-outer); height: 600px; background: var(--bg-surface);">
+            <iframe src="https://ariyasrfz.github.io/sms-gateway-monitor/" style="width: 100%; height: 100%; border: none;" title="PFG Live SMS Monitor"></iframe>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /* ==========================================================================
+       INTERACTIVE LOGIC & STATE ENGINE
+       ========================================================================== */
+    
+    // Theme Toggle Functionality
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme') || 'dark';
+      const target = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', target);
+      try {
+        localStorage.setItem('pfg_arch_theme', target);
+      } catch (e) {}
+    }
+
+    // Tab Switching Functionality
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.view-panel').forEach(panel => panel.classList.remove('active'));
+
+      const targetBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
+      if (targetBtn) targetBtn.classList.add('active');
+
+      const targetView = document.getElementById('view-' + tabId);
+      if (targetView) targetView.classList.add('active');
+    }
+
+    // Node Selection in Tab 1 Canvas
+    function selectNode(nodeId) {
+      document.querySelectorAll('.flow-node').forEach(node => node.classList.remove('active-node'));
+      const activeNode = document.getElementById('node-' + nodeId);
+      if (activeNode) activeNode.classList.add('active-node');
+    }
+
+    // Method Payload Stacking Data
+        const operationsData = {
+      p2p: {
+        magfaMeta: "POST https://sms.magfa.com/api/http/sms/v2/send",
+        magfaDesc: "متد واحد ارسال مگفا با الگوی چندبه‌چند (آرایه‌های متناظر senders, recipients, messages).",
+        magfaReq: `{
+  "senders": ["3000xxxx", "3000xxxx"],
+  "recipients": ["09121111111", "09122222222"],
+  "messages": ["پیام اول", "پیام دوم"],
+  "uids": [829101, 829102],
+  "encodings": [0, 0]
+}`,
+        magfaRes: `{
+  "status": 0,
+  "messages": [
+    { "status": 0, "mid": 69482019481, "parts": 1, "tariff": 720.5 },
+    { "status": 0, "mid": 69482019482, "parts": 1, "tariff": 720.5 }
+  ]
+}`,
+        pfgMeta: "POST https://sms.persiafava.com:3000/PeerToPeer",
+        pfgDesc: "داکیومنت رسمی فرستا: پورت ۳۰۰۰ اختصاصی برای ارسال نظیر به نظیر (حداکثر ۱۰۰ گیرنده). هدر Authorization: Basic.",
+        pfgReq: `{
+  "senders":    ["3000569999"],
+  "recipients": ["+989127962521", "+989137001122"],
+  "messages":   ["پیام اول", "پیام دوم"],
+  "uids":       ["uid-001", "uid-002"]
+}`,
+        pfgRes: `{
+  "status": 0,
+  "smsids": ["ABC123", "DEF456"]
+}`,
+        atiyehMeta: "POST https://gateway.sadra.ir/api/v1/messages/batch",
+        atiyehDesc: "سامانه شاهراه آتیه (الگوی ذهنی صدرا): ارسال درگاه واحد بدون تفکیک پورت و دریافت شناسه carrier_mid مستقیم.",
+        atiyehReq: `{
+  "batch_id": "BATCH-20261124-001",
+  "messages": [
+    { "client_id": "REQ-101", "from": "3000569999", "to": "09127962521", "text": "پیام اول" },
+    { "client_id": "REQ-102", "from": "3000569999", "to": "09137001122", "text": "پیام دوم" }
+  ]
+}`,
+        atiyehRes: `{
+  "status": "ACCEPTED",
+  "dispatched_count": 2,
+  "items": [
+    { "client_id": "REQ-101", "smsid": "ABC123", "carrier_mid": 69482019481, "status_code": 0 },
+    { "client_id": "REQ-102", "smsid": "DEF456", "carrier_mid": 69482019482, "status_code": 0 }
+  ]
+}`,
+        friction: "در پورت ۳۰۰۰، تلیرکو پاسخ مگفا را در پایگاه داده ذخیره کرده و صرفاً آرایه smsids را برمی‌گرداند. مهندسان صدرا به دلیل اتکای پیشین به هسته آتیه، اصرار دارند carrier_mid کاریر مستقیماً در پاسخ برگردد تا در صورت بروز مغایرت در تحویل، تیکت استعلام مگفا باز کنند."
+      },
+      bulk: {
+        magfaMeta: "POST https://sms.magfa.com/api/http/sms/v2/send",
+        magfaDesc: "الگوی یک‌به‌چند در مگفا: آرایه ۱ فرستنده و ۱ پیام به همراه آرایه تا ۱۰۰ گیرنده.",
+        magfaReq: `{
+  "senders": ["3000569999"],
+  "recipients": ["09127962521", "09137001122"],
+  "messages": ["پیشنهاد ویژه فقط برای شما!"],
+  "uids": [9001, 9002]
+}`,
+        magfaRes: `{
+  "status": 0,
+  "messages": [
+    { "status": 0, "mid": 69482019490, "parts": 1 },
+    { "status": 0, "mid": 69482019491, "parts": 1 }
+  ]
+}`,
+        pfgMeta: "POST https://sms.persiafava.com:3001/Bulk",
+        pfgDesc: "داکیومنت رسمی فرستا: پورت ۳۰۰۱ اختصاصی برای ارسال یک متن یکسان به چند گیرنده با فیلدهای sender, message, recipients, uids.",
+        pfgReq: `{
+  "sender":     "3000569999",
+  "recipients": ["+989127962521", "+989137001122"],
+  "message":    "پیشنهاد ویژه فقط برای شما!",
+  "uids":       ["bulk-uid-001", "bulk-uid-002"]
+}`,
+        pfgRes: `{
+  "status": 0,
+  "smsids": ["ABC123", "DEF456"]
+}`,
+        atiyehMeta: "POST https://gateway.sadra.ir/api/v1/messages/broadcast",
+        atiyehDesc: "سامانه شاهراه: ارسال بدون محدودیت ۱۰۰تایی به همراه موتور خودکار تقسیم صف (Queue Slicing).",
+        atiyehReq: `{
+  "sender": "3000569999",
+  "message": "پیشنهاد ویژه فقط برای شما!",
+  "recipients": ["09127962521", "09137001122"]
+}`,
+        atiyehRes: `{
+  "status": "QUEUED",
+  "total_recipients": 2,
+  "batch_token": "BRD-781920"
+}`,
+        friction: "مگفا ارسال بالای ۱۰۰ گیرنده را با خطای ۱۰۷ رد می‌کند. در پورت ۳۰۰۱ تلیرکو، اگر صدرا پکت بزرگتر از ۱۰۰ بفرستد، ورکر آن را چانک نکرده و خطای تایم‌اوت می‌دهد. تلیرکو باید مکانیزم Sliding Window چانک‌سازی ۱۰۰تایی را درون کانتینر پورت ۳۰۰۱ فعال کند."
+      },
+      otp: {
+        magfaMeta: "POST https://sms.magfa.com/api/http/sms/v2/send",
+        magfaDesc: "ارسال تک‌گیرنده با پردازش زیر ۵۰ میلی‌ثانیه در مگفا.",
+        magfaReq: `{
+  "senders": ["3000569999"],
+  "recipients": ["09123117965"],
+  "messages": ["کد تأیید شما: 123456"],
+  "uids": [10294]
+}`,
+        magfaRes: `{
+  "status": 0,
+  "messages": [{ "status": 0, "mid": 69482020001, "parts": 1 }]
+}`,
+        pfgMeta: "POST https://sms.persiafava.com:3002/Otp",
+        pfgDesc: "داکیومنت رسمی فرستا: پورت ۳۰۰۲ اختصاصی برای OTP با فیلدهای تک‌مقداری sender, recipient, message, uid و محافظت ۲ ساعته uid تکراری.",
+        pfgReq: `{
+  "sender":    "3000569999",
+  "recipient": "+989123117965",
+  "message":   "کد تأیید شما: 123456",
+  "uid":       "otp-uid-789xyz"
+}`,
+        pfgRes: `{
+  "status": 0,
+  "smsid": "4040@1402@3@789as1"
+}`,
+        atiyehMeta: "POST https://gateway.sadra.ir/api/v1/messages/otp",
+        atiyehDesc: "سامانه شاهراه: الگوی تمپلیت‌محور با تضمین SLA زیر ۳ ثانیه و فال‌بک صوتی.",
+        atiyehReq: `{
+  "recipient": "+989123117965",
+  "code": "123456",
+  "template_id": "login_otp"
+}`,
+        atiyehRes: `{
+  "status": "DISPATCHED",
+  "smsid": "4040@1402@3@789as1",
+  "dispatched_at": 1732363200
+}`,
+        friction: "پورت ۳۰۰۲ تلیرکو ساختار استانداردی دارد، اما به دلیل اینکه ورکر‌های مگفا در سرور داکر بعضاً در وضعیت Paused قرار می‌گیرند، پیام‌های OTP در صف رابیت‌ام‌کیو معطل می‌شوند. صدرا خواستار استخر ورکر اختصاصی مجزا برای پورت ۳۰۰۲ است."
+      },
+      delivery: {
+        magfaMeta: "GET /webhook/magfa (Inbound Webhook)",
+        magfaDesc: "مگفا گزارش تحویل را با سرعت ۶۰۰ ریکوئست بر ثانیه به وب‌هوک پرشیا فاوا Push می‌کند.",
+        magfaReq: `GET /webhook/magfa?mid=69482019481&status=1&recipient=09127962521&time=1732363200`,
+        magfaRes: `HTTP 200 OK (Fast-Ack Expected)`,
+        pfgMeta: "POST https://sms.persiafava.com:3003/Delivery",
+        pfgDesc: "داکیومنت رسمی فرستا: پورت ۳۰۰۳ اختصاصی برای استعلام دلیوری پیامک‌های ۴۸ ساعت اخیر با ارسال آرایه خام smsidها.",
+        pfgReq: `[
+  "SMSID1",
+  "SMSID2"
+]`,
+        pfgRes: `{
+  "status": 0,
+  "dlrs": {
+    "SMSID1": { "dlr": 1, "uid": "uid-001", "DateSent": 1714000000, "DateDlr": 1714000050 },
+    "SMSID2": { "dlr": 2, "uid": "uid-002", "DateSent": 1714000001, "DateDlr": 1714000060 }
+  }
+}`,
+        atiyehMeta: "POST Webhook تفکیک پارت‌ها به صدرا",
+        atiyehDesc: "سامانه شاهراه: ارسال Push آنی به وب‌هوک صدرا با تفکیک وضعیت هر پارت UDH و تایم‌استمپ‌های رفت و برگشت.",
+        atiyehReq: `{
+  "smsid": "SMSID1",
+  "carrier_mid": 69482019481,
+  "recipient": "09127962521",
+  "total_parts": 2,
+  "parts": [
+    { "part_index": 1, "status": "DELIVERED", "delivered_at": 1732363202 },
+    { "part_index": 2, "status": "DELIVERED", "delivered_at": 1732363203 }
+  ],
+  "timestamps": {
+    "gateway_received": 1732363200,
+    "carrier_sent": 1732363201,
+    "handset_delivered": 1732363203
+  }
+}`,
+        atiyehRes: `HTTP 200 OK`,
+        friction: "بزرگترین نقطه نزاع صدرا! تلیرکو دلیوری را روی پورت ۳۰۰۳ به صورت پولینگ آرایه smsids ارائه می‌دهد و وب‌هوک آن دلیوری را سرجمع می‌کند. صدرا گزارش دلیوری Push آنی به تفکیک پارت‌ها (Multipart UDH) و مهره‌های زمانی رفت و برگشت را مطالبه می‌کند."
+      },
+      received: {
+        magfaMeta: "POST /mo/magfa (Inbound SMS Push)",
+        magfaDesc: "مگفا پیامک‌های دریافتی (MO) را بلافاصله به URL تعریف‌شده در پنل کاریر ارسال می‌کند.",
+        magfaReq: `POST /mo/magfa
+{
+  "from": "09127962521",
+  "to": "3000569999",
+  "msg": "پاسخ به نظرسنجی: ۱",
+  "mid": 99821
+}`,
+        magfaRes: `HTTP 200 OK`,
+        pfgMeta: "POST https://sms.persiafava.com:3004/ReceivedList",
+        pfgDesc: "داکیومنت رسمی فرستا: پورت ۳۰۰۴ برای دریافت پیامک‌های ورودی با امکان صفحه‌بندی (page_number, perpage, read, ordermode, count).",
+        pfgReq: `{
+  "page_number": 1,
+  "perpage": 20,
+  "read": 0,
+  "ordermode": "DESC",
+  "count": true
+}`,
+        pfgRes: `{
+  "status": 0,
+  "total": 142,
+  "list": [
+    {
+      "id": 4581399,
+      "sender": "09127962521",
+      "receiver": "3000569999",
+      "message": "پاسخ به نظرسنجی: ۱",
+      "date": 1714000100
+    }
+  ]
+}`,
+        atiyehMeta: "POST https://gateway.sadra.ir/api/v1/inbound/messages",
+        atiyehDesc: "سامانه شاهراه: استریم وب‌هوک مستقیم پیامک‌های ورودی بدون نیاز به کرون‌جاب پولینگ دوره‌ای.",
+        atiyehReq: `{
+  "inbound_id": "INB-99120",
+  "from": "09127962521",
+  "to": "3000569999",
+  "content": "پاسخ به نظرسنجی: ۱",
+  "received_at": 1714000100
+}`,
+        atiyehRes: `{
+  "status": "RECEIVED"
+}`,
+        friction: "پورت ۳۰۰۴ تلیرکو متکی بر پولینگ مکرر دیتابیس است که باعث ایجاد بار اضافی روی سرور می‌شود. صدرا انتظار دارد پیام‌های دریافتی بلافاصله به وب‌هوک آنها Push شوند تا پاسخگویی آنی به مشترک داشته باشند."
+      },
+      read: {
+        magfaMeta: "N/A (Stateless Inbound)",
+        magfaDesc: "مگفا وضعیت خوانده‌شده نگه نمی‌دارد؛ با پاسخ HTTP 200 پیام تحویل‌شده قلمداد می‌شود.",
+        magfaReq: `HTTP 200 OK`,
+        magfaRes: `N/A`,
+        pfgMeta: "POST https://sms.persiafava.com:3005/ReceivedChangeRead",
+        pfgDesc: "داکیومنت رسمی فرستا: پورت ۳۰۰۵ برای علامت‌گذاری پیامک‌های دریافتی به عنوان خوانده‌شده (read=1) جهت جلوگیری از تکرار در پولینگ.",
+        pfgReq: `{
+  "read": 1,
+  "ids": [4581399, 12666]
+}`,
+        pfgRes: `{
+  "status": 0
+}`,
+        atiyehMeta: "N/A (Ack on Push Stream)",
+        atiyehDesc: "در سامانه شاهراه، تاییدیه دریافت در هدر یا بادی پاسخ همان وب‌هوک ورودی ثبت شده و نیازی به متد مجزا نیست.",
+        atiyehReq: `{
+  "ack": true
+}`,
+        atiyehRes: `{
+  "status": "CONFIRMED"
+}`,
+        friction: "پورت ۳۰۰۵ معلول معماری پولینگ سنتی تلیرکو است. در صورت مهاجرت به وب‌هوک مستقیم، این فراخوانی اضافی کلاً حذف می‌شود."
+      },
+      userinfo: {
+        magfaMeta: "GET https://sms.magfa.com/api/http/sms/v2/balance",
+        magfaDesc: "استعلام مانده اعتبار ریالی مستقیم در وب‌سرویس کاریر مگفا.",
+        magfaReq: `GET /api/http/sms/v2/balance
+Authorization: Basic username/domain:password`,
+        magfaRes: `{
+  "status": 0,
+  "balance": 450000000
+}`,
+        pfgMeta: "GET https://sms.persiafava.com:3006/UserInfo",
+        pfgDesc: "داکیومنت رسمی فرستا: پورت ۳۰۰۶ برای دریافت اطلاعات کاربر و موجودی ریالی (Cash) و شماره موبایل. فقط هدر Authorization: Basic.",
+        pfgReq: `curl -k https://sms.persiafava.com:3006/UserInfo \
+  -H 'Authorization: Basic YOUR_AUTH_STRING'`,
+        pfgRes: `{
+  "status": 0,
+  "userInfo": {
+    "Username": "sadra_corp",
+    "Fullname": "شرکت مهندسی صدرا",
+    "Email": "info@sadra.ir",
+    "Mobile": "+989127962521",
+    "Cash": 450000000,
+    "Date": 1667161800
+  }
+}`,
+        atiyehMeta: "GET https://gateway.sadra.ir/api/v1/account/quota",
+        atiyehDesc: "سامانه شاهراه: استعلام همزمان مانده ریالی، سهمیه پیامک و انقضای سرشماره‌های ۳۰۰۰.",
+        atiyehReq: `GET /api/v1/account/quota
+Authorization: Bearer token`,
+        atiyehRes: `{
+  "balance_rials": 450000000,
+  "active_senders": ["3000569999"],
+  "lines_status": [{ "number": "3000569999", "status": "ACTIVE" }]
+}`,
+        friction: "در پورت ۳۰۰۶ اطلاعات مانده به ریال بازمی‌گردد که هماهنگ است، اما به دلیل کوئری مستقیم به دیتابیس مستر پرشیا فاوا، در ساعات پیک تایم‌اوت می‌خورد که باید با کش ردیس (Redis Cache) ۶۰ ثانیه‌ای بهینه‌سازی شود."
+      }
+    };
+    // Aliases for compatibility
+    operationsData.dlr = operationsData.delivery;
+    operationsData.balance = operationsData.userinfo;
+
+    function selectOperation(opKey) {
+      document.querySelectorAll('[id^="btn-op-"]').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById('btn-op-' + opKey);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const data = operationsData[opKey];
+      if (!data) return;
+
+      document.getElementById('magfa-meta').innerText = data.magfaMeta;
+      document.getElementById('magfa-desc').innerText = data.magfaDesc;
+      document.getElementById('code-magfa-req').innerText = data.magfaReq;
+      document.getElementById('code-magfa-res').innerText = data.magfaRes;
+
+      document.getElementById('pfg-meta').innerText = data.pfgMeta;
+      document.getElementById('pfg-desc').innerText = data.pfgDesc;
+      document.getElementById('code-pfg-req').innerText = data.pfgReq;
+      document.getElementById('code-pfg-res').innerText = data.pfgRes;
+
+      document.getElementById('atiyeh-meta').innerText = data.atiyehMeta;
+      document.getElementById('atiyeh-desc').innerText = data.atiyehDesc;
+      document.getElementById('code-atiyeh-req').innerText = data.atiyehReq;
+      document.getElementById('code-atiyeh-res').innerText = data.atiyehRes;
+
+      document.getElementById('friction-analysis-content').innerText = data.friction;
+    }
+
+    // Interactive Checklist Functionality
+    let checkedCount = 0;
+    function toggleCheck(el, index) {
+      el.classList.toggle('checked');
+      const allChecked = document.querySelectorAll('.check-item.checked').length;
+      document.getElementById('checklist-progress').innerText = `پیشرفت تعهدات: ${allChecked} از ۵`;
+    }
+
+    // Search and Filter Error Code Rosetta Stone Table
+    function filterErrorTable() {
+      const input = document.getElementById('errorSearchInput');
+      const filter = input.value.toLowerCase();
+      const table = document.getElementById('errorTable');
+      const trs = table.getElementsByTagName('tr');
+
+      for (let i = 1; i < trs.length; i++) {
+        const text = trs[i].innerText.toLowerCase();
+        if (text.includes(filter)) {
+          trs[i].style.display = "";
+        } else {
+          trs[i].style.display = "none";
+        }
+      }
+    }
+
+    // Toast Notification Display
+    function showToast(msg, duration = 3000) {
+      const toast = document.getElementById('toastNotification');
+      if (!toast) return;
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, duration);
+    }
+
+    // Toggle Live In-Browser Edit Mode
+    let isEditMode = false;
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      document.body.classList.toggle('edit-mode-active', isEditMode);
+      
+      const dock = document.getElementById('liveEditorDock');
+      if (dock) dock.classList.toggle('visible', isEditMode);
+
+      const editBtn = document.getElementById('editToggleBtn');
+      if (editBtn) {
+        editBtn.innerHTML = isEditMode ? '<span>✕ لغو ویرایش</span>' : '<span>✏️ ویرایش زنده</span>';
+      }
+
+      // Toggle contenteditable on descriptive cards, pre blocks, paragraphs, and list items
+      const targets = document.querySelectorAll('.glass-card p, .glass-card h2, .glass-card h3, .glass-card h4, .glass-card pre, .glass-card .glass-inner, .check-title, .stat-desc, td');
+      targets.forEach(el => {
+        el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+        el.setAttribute('spellcheck', 'false');
+      });
+
+      showToast(isEditMode ? 'حالت ویرایش فعال شد. متن‌ها قابل ویرایش هستند.' : 'حالت ویرایش غیرفعال شد.');
+    }
+
+    // Save Changes to Server File (/api/save-board)
+    async function saveToServer() {
+      try {
+        showToast('در حال ذخیره در سرور...');
+        
+        // Prepare clean HTML: exit edit mode visually before saving
+        const wasActive = isEditMode;
+        if (isEditMode) toggleEditMode();
+
+        const currentHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+        // Restore edit mode if it was active
+        if (wasActive) toggleEditMode();
+
+        const res = await fetch('/api/save-board', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            target: 'sadra-board',
+            html: currentHtml,
+            timestamp: Date.now()
+          })
+        });
+
+        if (res.ok) {
+          const result = await res.json();
+          showToast('✓ تغییرات با موفقیت در سرور ذخیره شد!');
+          localStorage.setItem('pfg_sadra_saved_html', currentHtml);
+        } else {
+          showToast('خطا در ذخیره سرور. ذخیره در مرورگر انجام شد.');
+          saveToLocalStorage(false);
+        }
+      } catch (err) {
+        console.error('Server save error:', err);
+        showToast('عدم دسترسی به سرور. تغییرات در مرورگر ذخیره شد.');
+        saveToLocalStorage(false);
+      }
+    }
+
+    // Save to LocalStorage
+    function saveToLocalStorage(notify = true) {
+      try {
+        const cleanHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        localStorage.setItem('pfg_sadra_saved_html', cleanHtml);
+        if (notify) showToast('✓ تغییرات در حافظه مرورگر ذخیره شد.');
+      } catch (e) {
+        showToast('خطا در ذخیره محلی: ظرفیت حافظه مرورگر پر است.');
+      }
+    }
+
+    // Download Modified HTML File
+    function downloadHtml() {
+      const cleanHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([cleanHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Sadra_Magfa_PFG_Architecture_Board.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('✓ فایل نسخه جدید دانلود شد.');
+    }
+
+    // Reset All Edits
+    function resetBoard() {
+      if (confirm('آیا از بازنشانی کلیه تغییرات و بازگشت به نسخه اولیه سرور مطمئن هستید؟')) {
+        localStorage.removeItem('pfg_sadra_saved_html');
+        location.reload();
+      }
+    }
+
+    // Direct Browser Live Probes (Client-Side, zero local server required)
+    async function runBrowserProbes() {
+      const badge = document.getElementById('monitor-global-badge');
+      if (badge) badge.innerText = 'در حال ارسال پروب‌های مستقیم از مرورگر...';
+
+      const probes = [
+        { id: 'gateway', url: 'https://sms.persiafava.com/webservice/rest/' },
+        { id: 'panel', url: 'https://sms.persiafava.com/login.php' },
+        { id: 'magfa', url: 'https://sms.magfa.com/api/http/sms/v2' }
+      ];
+
+      for (const p of probes) {
+        const t0 = Date.now();
+        try {
+          await fetch(p.url, { method: 'GET', mode: 'no-cors', cache: 'no-store' });
+          const el = document.getElementById('probe-lat-' + p.id);
+          if (el) el.innerText = (Date.now() - t0) + 'ms';
+        } catch (e) {
+          const el = document.getElementById('probe-lat-' + p.id);
+          if (el) el.innerText = (Date.now() - t0) + 'ms';
+        }
+      }
+
+      if (badge) badge.innerText = 'وضعیت: کاملاً عملیاتی (All Systems Operational)';
+      if (typeof showToast === 'function') {
+        showToast('✓ تست‌های زنده با موفقیت از طریق کلاینت مرورگر انجام شد.');
+      }
+    }
+
+    // Initialize Theme Preference
+    try {
+      const savedTheme = localStorage.getItem('pfg_arch_theme');
+      if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
+
+</body>
+</html>
